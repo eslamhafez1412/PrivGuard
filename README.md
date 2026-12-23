@@ -1,57 +1,284 @@
-# 🛡️ بريف جارد | PrivGuard (Offline Privacy & Permission Auditor)
+<div align="center">
 
-*(تبديل اللغة / Switch Language: [العربية](#-النسخة-العربية) | [English](#-english-version))*
+<img src="docs/store/app-icon-512.png" alt="PrivGuard app icon" width="160" />
+
+# PrivGuard — بريف جارد
+
+**Permission Auditor · مدقق الخصوصية والصلاحيات**
+
+Local-first Android privacy auditor — 100% offline, no servers, no tracking.
+مدقق خصوصية لأندرويد يعمل محليًا بالكامل — دون إنترنت، دون خوادم، دون تتبع.
+
+[العربية](#-النسخة-العربية) · [English](#-english-version)
+
+![PrivGuard feature graphic](docs/store/feature-graphic-1024x500.png)
+
+</div>
+
+| | |
+|---|---|
+| Developer / المطوّر | **Eslam Hafez** |
+| Package / معرّف الحزمة | `com.eslam.privguard` |
+| Platform / المنصة | Android 8.0+ (API 26+) |
+| Internet / الإنترنت | None — no `INTERNET` permission / لا توجد صلاحية إنترنت أصلًا |
+| License / الترخيص | [GNU GPL v3 (GPL-3.0)](LICENSE) |
 
 ---
 
 ## 🇸🇦 النسخة العربية
 
-### 📖 مقدمة المشروع
-**بريف جارد (PrivGuard)** هو تطبيق أندرويد مفتوح المصدر يهدف إلى حماية خصوصية المستخدمين دون الحاجة للاتصال بالإنترنت أو مشاركة أي بيانات مع خوادم خارجية. يقوم التطبيق بفحص جميع التطبيقات المثبتة على الهاتف محليًا، وتحليل منطقية الصلاحيات الممنوحة لها مقارنة بتصنيفها الفعلي، بالإضافة إلى اكتشاف التطبيقات المهجورة التي لا تزال تملك صلاحيات وصول حساسة في الخلفية.
+### ما هو بريف جارد؟
 
-### ✨ المميزات الرئيسية
-* **فحص محلي 100% (Offline-First):** تتم جميع العمليات داخل ذاكرة الهاتف دون جمع أو إرسال أي بيانات.
-* **محرك التقييم الذكي (Smart Risk Scoring):** حساب درجة خطورة لكل تطبيق واكتشاف التناقض (مثل: لعبة تطلب قراءة الرسائل القصيرة SMS).
-* **كاشف التطبيقات المهجورة:** دمج سجل الاستخدام (`UsageStatsManager`) لتنبيه المستخدم بالتطبيقات غير المستخدمة منذ أكثر من 30 يومًا.
-* **المراقبة الفورية (Real-Time Monitor):** فحص تلقائي لأي تطبيق جديد فور تثبيته وإرسال إشعار تحذيري فوري.
-* **قاعدة بيانات محلية (Room Database):** حفظ سجل الفحوصات ومراقبة التغييرات في الصلاحيات بمرور الوقت.
-* **تصدير التقارير:** إنشاء ومشاركة تقرير نصي مفصل بحالة أمان الهاتف.
+بريف جارد تطبيق أندرويد مفتوح المصدر يفحص التطبيقات المثبتة على هاتفك **محليًا بالكامل**، ويترجم صلاحياتها الحساسة إلى لغة بسيطة، ويحسب درجة خطورة لكل تطبيق، وينبّهك بالتطبيقات المهجورة التي ما زالت تحتفظ بصلاحيات خطيرة في الخلفية — ثم ينقلك بلمسة واحدة إلى إعدادات النظام لتلغي الصلاحية بنفسك.
 
-### 🗺️ خريطة هيكلية المشروع (Project Structure)
+لا حسابات، لا خوادم، لا إعلانات، لا أدوات تتبع. التطبيق لا يطلب كلمة سر ولا توكن أبدًا، ولا توجد فيه صلاحية إنترنت من الأساس، فلا تغادر أي بيانات جهازك.
+
+### المميزات
+
+- **فحص صلاحيات محلي 100%**: قراءة التطبيقات المثبتة (غير النظامية) وصلاحياتها الحساسة الممنوحة فعليًا عبر `PackageManager`، مع شرح بسيط لكل صلاحية ودرجة خطورة من 0 إلى 100.
+- **عدّاد أمان ولوحة ملخص**: نسبة أمان الهاتف، وعدد التطبيقات عالية الخطورة والمهجورة، وقائمة مرتبة من الأعلى خطورة للأقل مع بحث وفلاتر (الكل / خطر مرتفع / مهجورة / كاميرا وميكروفون).
+- **كاشف التطبيقات المهجورة**: باستخدام سجل الاستخدام (`UsageStatsManager`) لاكتشاف التطبيقات غير المفتوحة منذ 30 يومًا أو أكثر وما زالت تملك صلاحيات حساسة، مع رفع درجة خطورتها. إن رفضت تفعيل سجل الاستخدام يعمل الفحص الأساسي عاديًا وتظهر بطاقة تنبيه أعلى الشاشة.
+- **كشف تناقض الفئة**: مقارنة فئة التطبيق (`ApplicationInfo.category`) بصلاحياته — مثل لعبة أو تطبيق وسائط يطلب قراءة الرسائل القصيرة أو جهات الاتصال.
+- **إفصاح واضح قبل الفحص**: نافذة إفصاح في أول تشغيل تشرح ما يقرأه التطبيق ولماذا، ولا يبدأ أي فحص قبل موافقتك.
+- **مراقبة التطبيقات الجديدة**: فحص تلقائي لأي تطبيق يُثبَّت حديثًا، وشارة «جديد» داخل التطبيق، وإشعار تحذيري فوري إن كان يحمل صلاحيات حساسة.
+- **سجل محلي (Room)**: حفظ نتائج الفحوصات على الجهاز لاكتشاف التطبيقات الجديدة أو التي تغيّرت صلاحياتها بعد تحديث.
+- **تصدير تقرير**: إنشاء تقرير نصي نظيف بحالة أمان الهاتف ومشاركته عبر `FileProvider`.
+- **عربي / English**: مبدّل لغة داخل التطبيق نفسه يحفظ اختيارك، مع دعم كامل لاتجاه RTL في العربية.
+- **إلغاء بلمسة واحدة**: زر «مراجعة وإلغاء الصلاحيات» ينقلك مباشرة لصفحة إعدادات التطبيق في نظام أندرويد.
+
+### الصلاحيات التي يطلبها بريف جارد نفسه
+
+ثلاث صلاحيات فقط، وكلها لسبب معلن:
+
+| الصلاحية | لماذا؟ |
+|---|---|
+| `QUERY_ALL_PACKAGES` | قراءة قائمة التطبيقات المثبتة وصلاحياتها — هذا هو جوهر عمل المدقق. |
+| `PACKAGE_USAGE_STATS` | معرفة آخر مرة فُتح فيها كل تطبيق لاكتشاف التطبيقات المهجورة. اختيارية: بدونها يعمل الفحص الأساسي. |
+| `POST_NOTIFICATIONS` | إشعار فوري عند تثبيت تطبيق جديد بصلاحيات حساسة (أندرويد 13+). |
+
+**لا توجد صلاحية `INTERNET`**، ولا جمع بيانات، ولا مشاركة مع أي طرف ثالث. كل المعالجة والحفظ على جهازك فقط.
+
+### حدود صادقة
+
+- أندرويد يمنع أي تطبيق من إلغاء صلاحيات تطبيق آخر برمجيًا؛ بريف جارد يكشف وينبّه وينقلك لصفحة الإعدادات، والإلغاء الفعلي بيدك أنت.
+- لا يستطيع بريف جارد سرد التطبيقات المرتبطة بحسابك على Google أو Facebook أو إلغاء وصولها تلقائيًا — لا توجد واجهة برمجية عامة تسمح بذلك لتطبيق خارجي. إلغاء وصول تطبيقات الحسابات يتم من الصفحات الرسمية لGoogle وMeta بنفسك.
+- إلغاء صلاحية يوقف الوصول المستقبلي، ولا يضمن حذف بيانات وصلت للتطبيق قبل الإلغاء.
+- درجة الخطورة تقدير إرشادي مبني على أوزان الصلاحيات وعوامل مثل الهجر وتناقض الفئة، وليست حكمًا نهائيًا على نية أي تطبيق.
+
+### آلية العمل
+
+```text
+[تشغيل التطبيق]
+       │
+       ▼
+[إفصاح الخصوصية والموافقة] ──(رفض)──► [إغلاق التطبيق]
+       │ (موافقة)
+       ▼
+[SecurityScanner: قراءة التطبيقات عبر PackageManager]
+       │
+       ├──► تحليل الصلاحيات الحساسة الممنوحة وحساب درجة الخطورة
+       ├──► مقارنة الصلاحيات مع فئة التطبيق (كشف التناقض)
+       └──► دمج سجل الاستخدام (تحديد المهجور 30 يومًا فأكثر)
+       │
+       ▼
+[حفظ النتائج في Room] ──► [عدّاد الأمان والقائمة في Jetpack Compose]
+       │
+       ▼
+[بحث / فلترة / تصدير تقرير / الانتقال لإعدادات النظام لإلغاء الصلاحية]
+```
+
+![رسم المعمارية](docs/architecture-diagram.png)
+
+### البناء والتشغيل
+
+المتطلبات: JDK 17 وAndroid SDK (أو Android Studio).
+
+```bash
+git clone <repository-url>
+cd <repository-folder>
+./gradlew assembleDebug
+```
+
+يخرج ملف APK التجريبي في:
+
+```text
+app/build/outputs/apk/debug/app-debug.apk
+```
+
+وللتثبيت المباشر على هاتف موصّل مع تفعيل تصحيح USB:
+
+```bash
+./gradlew installDebug
+```
+
+على ويندوز استخدم `gradlew.bat` بدل `./gradlew`.
+
+### هيكل المشروع
+
+```text
 app/src/main/
-├── java/com/example/privacyauditor/
-│   ├── MainActivity.kt               # نقطة الدخول، إدارة الصلاحيات، وربط الشاشات
-│   ├── SecurityScanner.kt            # المحرك الأساسي للفحص وتحليل التناقضات
-│   ├── NewAppInstallReceiver.kt      # مستقبل الخلفية لمراقبة التطبيقات المثبتة حديثاً
-│   ├── ReportExporter.kt             # مولد ومشارك تقارير الفحص النصية
+├── AndroidManifest.xml
+├── java/com/eslam/privguard/
+│   ├── MainActivity.kt               # نقطة الدخول وربط الشاشات وإدارة الصلاحيات
+│   ├── AppLanguage.kt                # مبدّل اللغة عربي/English داخل التطبيق
+│   ├── SecurityScanner.kt            # محرك الفحص ودرجات الخطورة وكشف التناقض والهجر
+│   ├── NewAppInstallReceiver.kt      # مراقبة التطبيقات المثبتة حديثًا والتنبيه
+│   ├── ReportExporter.kt             # إنشاء ومشاركة تقرير الفحص النصي
 │   ├── data/
-│   │   └── AuditDatabase.kt          # قاعدة بيانات Room (Entity, DAO, Database)
+│   │   └── AuditDatabase.kt          # قاعدة بيانات Room المحلية
 │   └── ui/
-│       ├── AuditScreen.kt            # شاشة عرض القائمة، البحث، والفلترة (Jetpack Compose)
-│       ├── EnhancedDashboard.kt      # العداد الدائري لمؤشر الأمان والإحصائيات
-│       └── DisclosureDialog.kt       # نافذة الإفصاح الإلزامية لمتجر Google Play
+│       ├── AuditScreen.kt            # قائمة التطبيقات وبطاقات الخطورة
+│       ├── EnhancedDashboard.kt      # عدّاد الأمان والإحصائيات السريعة
+│       ├── DisclosureDialog.kt       # نافذة إفصاح الخصوصية قبل الفحص
+│       └── Theme.kt                  # ألوان هوية بريف جارد
 └── res/
-    └── xml/
-        └── file_paths.xml            # مسارات التخزين المؤقت لمشاركة التقارير
+    ├── values/strings.xml            # النصوص الإنجليزية
+    ├── values-ar/strings.xml         # النصوص العربية
+    └── xml/file_paths.xml            # مسارات مشاركة التقرير عبر FileProvider
+
+docs/
+├── architecture-diagram.png          # رسم المعمارية
+├── store-listing.md                  # وصف متجر Google Play
+├── pre-launch-checklist.md           # قائمة التحقق قبل الإطلاق
+└── store/
+    ├── app-icon-512.png              # أيقونة المتجر 512×512
+    └── feature-graphic-1024x500.png  # غلاف المتجر 1024×500
+```
+
+### التقنيات
+
+- Kotlin 2.0 وJetpack Compose (Material 3)
+- Room 2.6.1 للحفظ المحلي، وKotlin Coroutines
+- `minSdk 26` (أندرويد 8.0) · `targetSdk 35` · `compileSdk 35`
+- Gradle Wrapper 8.7 وAndroid Gradle Plugin 8.5.0
 
 ---
 
 ## 🇬🇧 English Version
 
-### 📖 Introduction
-**PrivGuard** is a privacy-focused Android application built with Kotlin and Jetpack Compose. It operates **100% offline** with zero external servers or tracking SDKs. The app audits all user-installed applications on the device, detects logical mismatches between an app's category and its granted permissions, and identifies abandoned apps that silently retain dangerous background permissions.
+### What is PrivGuard?
 
-### ✨ Key Features
-* **100% Offline-First:** All scanning and risk calculations happen strictly on-device.
-* **Smart Risk Scoring Engine:** Evaluates permission weights and flags category mismatches (e.g., a game requesting `READ_SMS` or `READ_CONTACTS`).
-* **Abandoned App Detector:** Uses `UsageStatsManager` to highlight apps unused for 30+ days that still hold sensitive permissions.
-* **Real-Time Install Guard:** A `BroadcastReceiver` that automatically audits newly installed apps and triggers instant security notifications.
-* **Local Persistence (Room):** Stores audit snapshots locally to track permission changes over time.
-* **One-Click Report Export:** Generates and shares a clean `.txt` security audit report via Android's `FileProvider`.
+PrivGuard is an open-source Android app that audits the apps installed on your phone **entirely on-device**. It translates their sensitive permissions into plain language, scores each app's risk, flags abandoned apps that still hold dangerous background permissions, and takes you in one tap to system settings so you can revoke access yourself.
 
-### 🛠️ Tech Stack & Requirements
-* **Language:** Kotlin 1.9+
-* **UI Toolkit:** Jetpack Compose (Material 3)
-* **Local Database:** Android Room
-* **Minimum SDK:** Android 8.0 (API 26) | **Target SDK:** Android 14/15 (API 34+)
+No accounts, no servers, no ads, no tracking SDKs. PrivGuard never asks for a password or token, and it has no internet permission at all — no data ever leaves your device.
 
+### Features
+
+- **100% local permission audit**: reads installed non-system apps and their actually granted sensitive permissions via `PackageManager`, with a plain-language explanation and a 0–100 risk score per app.
+- **Safety gauge and summary dashboard**: overall phone-safety percentage, counts of high-risk and abandoned apps, and a risk-sorted list with search and filters (All / High risk / Abandoned / Camera & Mic).
+- **Abandoned-app detector**: uses usage history (`UsageStatsManager`) to flag apps not opened for 30+ days that still hold sensitive permissions, boosting their risk score. If you decline usage access, the basic audit still works and a warning card appears at the top.
+- **Category-mismatch detection**: compares each app's category (`ApplicationInfo.category`) with its permissions — for example, a game or media app requesting SMS or contacts access.
+- **Prominent disclosure first**: a first-launch dialog explains what the app reads and why; no scan starts before you agree.
+- **New-install monitor**: automatically audits newly installed apps, marks them with a "NEW" badge, and sends an instant warning notification if they hold sensitive permissions.
+- **Local history (Room)**: stores audit snapshots on-device to detect new apps or permission changes after updates.
+- **Report export**: generates a clean text security report and shares it through `FileProvider`.
+- **Arabic / English**: an in-app language switcher that remembers your choice, with full RTL support for Arabic.
+- **One-tap revocation route**: the "Review & Revoke Permissions" button opens the app's system settings page directly.
+
+### Permissions PrivGuard itself requests
+
+Only three, each with a stated reason:
+
+| Permission | Why? |
+|---|---|
+| `QUERY_ALL_PACKAGES` | Reading the installed-app list and their permissions — the core of the audit. |
+| `PACKAGE_USAGE_STATS` | Knowing when each app was last opened, to detect abandoned apps. Optional: the basic audit works without it. |
+| `POST_NOTIFICATIONS` | Instant alert when a new app with sensitive permissions is installed (Android 13+). |
+
+**There is no `INTERNET` permission**, no data collection, and no sharing with third parties. All processing and storage stay on your device.
+
+### Honest limits
+
+- Android does not allow any app to programmatically revoke another app's permissions. PrivGuard detects, warns, and routes you to system settings — the actual revocation is yours.
+- PrivGuard cannot list apps connected to your Google or Facebook account or revoke their access automatically; no public API allows an external app to do that. Account-level access must be revoked by you on the official Google and Meta pages.
+- Revoking a permission stops future access; it does not guarantee deletion of data an app already received.
+- The risk score is an advisory estimate based on permission weights and factors such as abandonment and category mismatch — not a final verdict on any app's intent.
+
+### How it works
+
+1. **Consent gate** — first launch shows the privacy disclosure; declining closes the app.
+2. **Scan** — `SecurityScanner` queries `PackageManager` for non-system apps and their granted sensitive permissions.
+3. **Analysis** — permission weights produce a risk score; category mismatch and 30+ days of non-use raise it further.
+4. **Local storage & UI** — results are saved in Room and shown in a Jetpack Compose dashboard and risk list.
+5. **Action** — search, filter, export a report, or jump to system settings to revoke.
+6. **Background guard** — `NewAppInstallReceiver` audits new installations as they happen.
+
+![Architecture diagram](docs/architecture-diagram.png)
+
+### Build and run
+
+Requirements: JDK 17 and the Android SDK (or Android Studio).
+
+```bash
+git clone <repository-url>
+cd <repository-folder>
+./gradlew assembleDebug
+```
+
+The debug APK is produced at:
+
+```text
+app/build/outputs/apk/debug/app-debug.apk
+```
+
+To install directly on a connected phone with USB debugging enabled:
+
+```bash
+./gradlew installDebug
+```
+
+On Windows, use `gradlew.bat` instead of `./gradlew`.
+
+### Project structure
+
+```text
+app/src/main/
+├── AndroidManifest.xml
+├── java/com/eslam/privguard/
+│   ├── MainActivity.kt               # Entry point, permissions, screen wiring
+│   ├── AppLanguage.kt                # In-app Arabic/English language switcher
+│   ├── SecurityScanner.kt            # Scan engine, risk scoring, mismatch & abandonment
+│   ├── NewAppInstallReceiver.kt      # New-install monitor and alerts
+│   ├── ReportExporter.kt             # Text report generation and sharing
+│   ├── data/
+│   │   └── AuditDatabase.kt          # Room local database
+│   └── ui/
+│       ├── AuditScreen.kt            # App list and risk cards
+│       ├── EnhancedDashboard.kt      # Safety gauge and quick stats
+│       ├── DisclosureDialog.kt       # Pre-scan privacy disclosure dialog
+│       └── Theme.kt                  # PrivGuard identity colors
+└── res/
+    ├── values/strings.xml            # English strings
+    ├── values-ar/strings.xml         # Arabic strings
+    └── xml/file_paths.xml            # FileProvider paths for report sharing
+
+docs/
+├── architecture-diagram.png          # Architecture diagram
+├── store-listing.md                  # Google Play store listing
+├── pre-launch-checklist.md           # Pre-launch checklist
+└── store/
+    ├── app-icon-512.png              # Store icon 512×512
+    └── feature-graphic-1024x500.png  # Feature graphic 1024×500
+```
+
+### Tech stack
+
+- Kotlin 2.0 and Jetpack Compose (Material 3)
+- Room 2.6.1 for local storage, Kotlin Coroutines
+- `minSdk 26` (Android 8.0) · `targetSdk 35` · `compileSdk 35`
+- Gradle Wrapper 8.7 and Android Gradle Plugin 8.5.0
+
+---
+
+## Contributing & Security · المساهمة والأمان
+
+- [CONTRIBUTING.md](CONTRIBUTING.md) — how to contribute / كيفية المساهمة
+- [SECURITY.md](SECURITY.md) — security policy / سياسة الأمان
+
+## License · الترخيص
+
+GNU General Public License v3.0 (GPL-3.0) — see [LICENSE](LICENSE). Copyright © 2026 **Eslam Hafez**.
+
+الترخيص: GNU GPL v3 (GPL-3.0) — راجع ملف [LICENSE](LICENSE). حقوق النشر © 2026 **Eslam Hafez**.
+
+PrivGuard — بريف جارد · Developer / المطوّر: **Eslam Hafez**
