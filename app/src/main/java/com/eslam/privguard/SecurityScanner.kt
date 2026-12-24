@@ -234,9 +234,49 @@ class SecurityScanner(private val context: Context) {
         }.sortedByDescending { it.riskScore }
     }
 
-    /** فحص تطبيق واحد بعينه (يستخدمه مستقبل التثبيت الجديد). */
-    fun auditSinglePackage(packageName: String): AppAuditResult? =
-        performFullAudit().firstOrNull { it.packageName == packageName }
+    /**
+     * فحص تطبيق واحد بعينه (يستخدمه مستقبل التثبيت الجديد).
+     * التطبيق الجديد لم تُمنح له الصلاحيات بعد، لذا نفحص الصلاحيات
+     * الحساسة التي يطلبها في المانيفست، لا الممنوحة فقط، وإلا لن
+     * يظهر أبدًا ولن يصل أي إشعار عند التثبيت.
+     */
+    fun auditSinglePackage(packageName: String): AppAuditResult? {
+        val pm = context.packageManager
+        val pkg = try {
+            pm.getPackageInfo(packageName, PackageManager.GET_PERMISSIONS)
+        } catch (e: PackageManager.NameNotFoundException) {
+            return null
+        }
+        val appInfo = pkg.applicationInfo ?: return null
+        if ((appInfo.flags and ApplicationInfo.FLAG_SYSTEM) != 0) return null
+
+        val sensitiveList = listOf(
+            Manifest.permission.CAMERA,
+            Manifest.permission.RECORD_AUDIO,
+            Manifest.permission.ACCESS_FINE_LOCATION,
+            Manifest.permission.READ_CONTACTS,
+            Manifest.permission.READ_SMS,
+            Manifest.permission.READ_EXTERNAL_STORAGE
+        )
+        val requestedSensitive = (pkg.requestedPermissions ?: emptyArray())
+            .filter { sensitiveList.contains(it) }
+        if (requestedSensitive.isEmpty()) return null
+
+        val mismatch = detectCategoryMismatch(pm, packageName, requestedSensitive)
+        var score = calculateRiskScore(requestedSensitive)
+        if (mismatch != null) score = (score + MISMATCH_BONUS).coerceAtMost(100)
+
+        return AppAuditResult(
+            appName = appInfo.loadLabel(pm).toString(),
+            packageName = packageName,
+            dangerousPermissions = requestedSensitive,
+            permissionCodes = requestedSensitive,
+            riskScore = score,
+            daysUnused = 0L,
+            isNewAlert = true,
+            mismatchKind = mismatch
+        )
+    }
 
     private fun detectCategoryMismatch(
         pm: PackageManager,
