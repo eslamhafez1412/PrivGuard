@@ -34,7 +34,7 @@
     <string name="footer_line">بريف جارد • المطوّر: Eslam Hafez • الإصدار %1$s</string>
     <string name="disclosure_title">إفصاح الخصوصية وحماية البيانات</string>
     <string name="disclosure_body1">لتحليل أمان جهازك، يقوم التطبيق بقراءة قائمة التطبيقات المثبتة وسجل استخدامها.</string>
-    <string name="disclosure_body2">• المعالجة محلية 100%%: تتم جميع عمليات الفحص داخل هاتفك ولا يتم إرسال أي بيانات أو قوائم تطبيقات إلى أي خادم خارجي.</string>
+    <string name="disclosure_body2" formatted="false">• المعالجة محلية 100%: تتم جميع عمليات الفحص داخل هاتفك ولا يتم إرسال أي بيانات أو قوائم تطبيقات إلى أي خادم خارجي.</string>
     <string name="disclosure_body3">• الغرض الوحيد: اكتشاف الصلاحيات الحساسة والتطبيقات المهجورة لمساعدتك على إلغائها.</string>
     <string name="disclosure_accept">أوافق، ابدأ الفحص</string>
     <string name="disclosure_decline">رفض</string>
@@ -55,7 +55,7 @@
     <string name="mismatch_maps">تناقض: تطبيق خرائط يطلب قراءة الرسائل أو جهات الاتصال دون سبب واضح.</string>
     <string name="report_title">تقرير بريف جارد (PrivGuard) لتدقيق صلاحيات الهاتف</string>
     <string name="report_date">تاريخ الفحص: %1$s</string>
-    <string name="report_local">الفحص محلي 100%% — لم تغادر أي بيانات هذا الجهاز.</string>
+    <string name="report_local" formatted="false">الفحص محلي 100% — لم تغادر أي بيانات هذا الجهاز.</string>
     <string name="report_safety">مؤشر الفحص (تطبيقاتك المثبتة فقط، النظام مستثنى): %1$d%%</string>
     <string name="report_high">تطبيقات ذات خطر مرتفع: %1$d</string>
     <string name="report_abandoned">تطبيقات مهجورة بصلاحيات حساسة: %1$d</string>
