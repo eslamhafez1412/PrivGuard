@@ -20,7 +20,42 @@ jobs:
           java-version: '17'
           cache: gradle
 
-      - name: Unit tests and build debug APK
+      - name: Unit tests, lint and build debug APK
         run: |
           chmod +x gradlew
-          ./gradlew testDebugUnitTest assembleDebug --stacktrace
+          ./gradlew testDebugUnitTest lintDebug assembleDebug --stacktrace
+
+  # فحص اعتماديات: يراجع الاعتماديات الجديدة/المتغيرة في كل Pull Request
+  dependency-review:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Dependency review
+        uses: actions/dependency-review-action@v4
+
+  # مصفوفة توافق API: بناء بقيم minSdk مختلفة للتحقق من التوافق البرمجي.
+  # ملحوظة صدق: ده بناء وتجميع فقط، مش تشغيل على محاكيات/أجهزة لكل إصدار.
+  api-compat:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        min-sdk: [26, 29, 32, 35]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+
+      - name: Build with minSdk ${{ matrix.min-sdk }}
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug -Pprivguard.minSdk=${{ matrix.min-sdk }} --stacktrace
