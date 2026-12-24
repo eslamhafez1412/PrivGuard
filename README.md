@@ -40,13 +40,13 @@ Local-first Android privacy auditor — 100% offline, no servers, no tracking.
 ### المميزات
 
 - **فحص صلاحيات محلي 100%**: قراءة التطبيقات المثبتة (غير النظامية) وصلاحياتها الحساسة الممنوحة فعليًا عبر `PackageManager`، مع شرح بسيط لكل صلاحية ودرجة خطورة من 0 إلى 100.
-- **عدّاد أمان ولوحة ملخص**: نسبة أمان الهاتف، وعدد التطبيقات عالية الخطورة والمهجورة، وقائمة مرتبة من الأعلى خطورة للأقل مع بحث وفلاتر (الكل / خطر مرتفع / مهجورة / كاميرا وميكروفون).
-- **كاشف التطبيقات المهجورة**: باستخدام سجل الاستخدام (`UsageStatsManager`) لاكتشاف التطبيقات غير المفتوحة منذ 30 يومًا أو أكثر وما زالت تملك صلاحيات حساسة، مع رفع درجة خطورتها. إن رفضت تفعيل سجل الاستخدام يعمل الفحص الأساسي عاديًا وتظهر بطاقة تنبيه أعلى الشاشة.
+- **مؤشر فحص ولوحة ملخص**: مؤشر يعكس نطاق الفحص الحقيقي (تطبيقاتك المثبتة فقط، تطبيقات النظام مستثناة) مع نسبة اكتمال الفحص — غياب سجل الاستخدام يقلل الاكتمال — وعدد التطبيقات عالية الخطورة والمهجورة، وقائمة مرتبة من الأعلى خطورة للأقل مع بحث وفلاتر (الكل / خطر مرتفع / مهجورة / كاميرا وميكروفون). المؤشر مش ادعاء أمان هاتف شامل.
+- **كاشف التطبيقات المهجورة**: باستخدام سجل الاستخدام (`UsageStatsManager`) لاكتشاف التطبيقات غير المفتوحة منذ 30 يومًا أو أكثر وما زالت تملك صلاحيات حساسة، مع رفع درجة خطورتها. التطبيق اللي لا سجل استخدام له حالته «غير معروف» صراحة، لا مهجور ولا نشط جزافًا. إن رفضت تفعيل سجل الاستخدام يعمل الفحص الأساسي عاديًا وتظهر بطاقة تنبيه أعلى الشاشة.
 - **كشف تناقض الفئة**: مقارنة فئة التطبيق (`ApplicationInfo.category`) بصلاحياته — مثل لعبة أو تطبيق وسائط يطلب قراءة الرسائل القصيرة أو جهات الاتصال.
-- **إفصاح واضح قبل الفحص**: نافذة إفصاح في أول تشغيل تشرح ما يقرأه التطبيق ولماذا، ولا يبدأ أي فحص قبل موافقتك.
-- **مراقبة التطبيقات الجديدة**: فحص تلقائي لأي تطبيق يُثبَّت حديثًا، وشارة «جديد» داخل التطبيق، وإشعار تحذيري فوري إن كان يحمل صلاحيات حساسة.
+- **بوابة موافقة موحدة**: نافذة إفصاح في أول تشغيل تشرح ما يقرأه التطبيق ولماذا، ولا يعمل أي فحص قبل موافقتك — بما فيه فحص الخلفية عند تثبيت تطبيق جديد.
+- **مراقبة التطبيقات الجديدة**: فحص تلقائي لأي تطبيق يُثبَّت حديثًا، وإشعار يفصل الصلاحيات المطلوبة عن الممنوحة فعليًا (لا يدّعي منحًا لم يحدث)، وشارة «جديد» داخل التطبيق. ولو حُجب بث التثبيت في الخلفية (قيود بعض الواجهات مثل ColorOS)، مسار احتياطي عند فتح التطبيق يكتشف ما ثُبّت منذ آخر فحص ويعرضه كتنبيه جديد.
 - **سجل محلي (Room)**: حفظ نتائج الفحوصات على الجهاز لاكتشاف التطبيقات الجديدة أو التي تغيّرت صلاحياتها بعد تحديث.
-- **تصدير تقرير**: إنشاء تقرير نصي نظيف بحالة أمان الهاتف ومشاركته عبر `FileProvider`.
+- **تصدير تقرير**: إنشاء تقرير نصي نظيف بمؤشر الفحص ونطاقه ومشاركته عبر `FileProvider`.
 - **عربي / English**: مبدّل لغة داخل التطبيق نفسه يحفظ اختيارك، مع دعم كامل لاتجاه RTL في العربية.
 - **إلغاء بلمسة واحدة**: زر «مراجعة وإلغاء الصلاحيات» ينقلك مباشرة لصفحة إعدادات التطبيق في نظام أندرويد.
 
@@ -143,16 +143,21 @@ app/build/outputs/apk/debug/app-debug.apk
 app/src/main/
 ├── AndroidManifest.xml
 ├── java/com/eslam/privguard/
-│   ├── MainActivity.kt               # نقطة الدخول وربط الشاشات وإدارة الصلاحيات
+│   ├── MainActivity.kt               # نقطة الدخول واستضافة الواجهة فقط
 │   ├── AppLanguage.kt                # مبدّل اللغة عربي/English داخل التطبيق
 │   ├── SecurityScanner.kt            # محرك الفحص ودرجات الخطورة وكشف التناقض والهجر
+│   ├── AuditLogic.kt                 # منطق نقي: الاستخدام/الفصل/مؤشر النطاق
 │   ├── NewAppInstallReceiver.kt      # مراقبة التطبيقات المثبتة حديثًا والتنبيه
+│   ├── InstallNotifier.kt            # إشعار التطبيق الجديد (مطلوبة/ممنوحة)
 │   ├── ReportExporter.kt             # إنشاء ومشاركة تقرير الفحص النصي
 │   ├── data/
-│   │   └── AuditDatabase.kt          # قاعدة بيانات Room المحلية
+│   │   ├── AuditDatabase.kt          # قاعدة بيانات Room المحلية
+│   │   ├── AuditRepository.kt        # الفحص والحفظ والمسار الاحتياطي
+│   │   └── ConsentGate.kt            # بوابة الموافقة الموحدة
 │   └── ui/
 │       ├── AuditScreen.kt            # قائمة التطبيقات وبطاقات الخطورة
-│       ├── EnhancedDashboard.kt      # عدّاد الأمان والإحصائيات السريعة
+│       ├── AuditViewModel.kt         # حالة الشاشة والبحث والفلترة
+│       ├── EnhancedDashboard.kt      # مؤشر الفحص ونطاقه والإحصائيات
 │       ├── DisclosureDialog.kt       # نافذة إفصاح الخصوصية قبل الفحص
 │       └── Theme.kt                  # ألوان هوية بريف جارد
 └── res/
@@ -189,11 +194,11 @@ No accounts, no servers, no ads, no tracking SDKs. PrivGuard never asks for a pa
 ### Features
 
 - **100% local permission audit**: reads installed non-system apps and their actually granted sensitive permissions via `PackageManager`, with a plain-language explanation and a 0–100 risk score per app.
-- **Safety gauge and summary dashboard**: overall phone-safety percentage, counts of high-risk and abandoned apps, and a risk-sorted list with search and filters (All / High risk / Abandoned / Camera & Mic).
-- **Abandoned-app detector**: uses usage history (`UsageStatsManager`) to flag apps not opened for 30+ days that still hold sensitive permissions, boosting their risk score. If you decline usage access, the basic audit still works and a warning card appears at the top.
+- **Audit index and summary dashboard**: an index reflecting the real audit scope (your user-installed apps only, system apps excluded) with a scan-completeness percentage — missing usage access lowers completeness — plus counts of high-risk and abandoned apps and a risk-sorted list with search and filters (All / High risk / Abandoned / Camera & Mic). The index is not a whole-phone safety claim.
+- **Abandoned-app detector**: uses usage history (`UsageStatsManager`) to flag apps not opened for 30+ days that still hold sensitive permissions, boosting their risk score. An app with no usage record is explicitly "unknown", never guessed abandoned or active. If you decline usage access, the basic audit still works and a warning card appears at the top.
 - **Category-mismatch detection**: compares each app's category (`ApplicationInfo.category`) with its permissions — for example, a game or media app requesting SMS or contacts access.
-- **Prominent disclosure first**: a first-launch dialog explains what the app reads and why; no scan starts before you agree.
-- **New-install monitor**: automatically audits newly installed apps, marks them with a "NEW" badge, and sends an instant warning notification if they hold sensitive permissions.
+- **Unified consent gate**: a first-launch disclosure explains what the app reads and why; no scan runs before you agree — including the background new-install check.
+- **New-install monitor**: automatically audits newly installed apps and sends a notification that separates requested permissions from actually granted ones (never claiming a grant that has not happened), with a "NEW" badge in-app. If the background install broadcast is blocked (some OEM skins such as ColorOS), a fallback on app open detects what was installed since the last scan and surfaces it as a new alert.
 - **Local history (Room)**: stores audit snapshots on-device to detect new apps or permission changes after updates.
 - **Report export**: generates a clean text security report and shares it through `FileProvider`.
 - **Arabic / English**: an in-app language switcher that remembers your choice, with full RTL support for Arabic.
@@ -220,12 +225,12 @@ Only three, each with a stated reason:
 
 ### How it works
 
-1. **Consent gate** — first launch shows the privacy disclosure; declining closes the app.
+1. **Unified consent gate** — first launch shows the privacy disclosure; declining closes the app, and no background scan runs before consent either.
 2. **Scan** — `SecurityScanner` queries `PackageManager` for non-system apps and their granted sensitive permissions.
 3. **Analysis** — permission weights produce a risk score; category mismatch and 30+ days of non-use raise it further.
 4. **Local storage & UI** — results are saved in Room and shown in a Jetpack Compose dashboard and risk list.
 5. **Action** — search, filter, export a report, or jump to system settings to revoke.
-6. **Background guard** — `NewAppInstallReceiver` audits new installations as they happen.
+6. **Background guard + fallback** — `NewAppInstallReceiver` audits new installations as they happen; if that broadcast is blocked, opening the app detects installs since the last scan. State lives in `AuditViewModel`, data in `AuditRepository`.
 
 ![Architecture diagram](docs/architecture-diagram.png)
 
@@ -279,16 +284,21 @@ On Windows, use `gradlew.bat` instead of `./gradlew`.
 app/src/main/
 ├── AndroidManifest.xml
 ├── java/com/eslam/privguard/
-│   ├── MainActivity.kt               # Entry point, permissions, screen wiring
+│   ├── MainActivity.kt               # Entry point, UI hosting only
 │   ├── AppLanguage.kt                # In-app Arabic/English language switcher
 │   ├── SecurityScanner.kt            # Scan engine, risk scoring, mismatch & abandonment
+│   ├── AuditLogic.kt                 # Pure logic: usage/split/audit index
 │   ├── NewAppInstallReceiver.kt      # New-install monitor and alerts
+│   ├── InstallNotifier.kt            # New-install notification (requested/granted)
 │   ├── ReportExporter.kt             # Text report generation and sharing
 │   ├── data/
-│   │   └── AuditDatabase.kt          # Room local database
+│   │   ├── AuditDatabase.kt          # Room local database
+│   │   ├── AuditRepository.kt        # Scan, persist, new-install fallback
+│   │   └── ConsentGate.kt            # Unified consent gate
 │   └── ui/
 │       ├── AuditScreen.kt            # App list and risk cards
-│       ├── EnhancedDashboard.kt      # Safety gauge and quick stats
+│       ├── AuditViewModel.kt         # Screen state, search, filters
+│       ├── EnhancedDashboard.kt      # Audit index, scope and quick stats
 │       ├── DisclosureDialog.kt       # Pre-scan privacy disclosure dialog
 │       └── Theme.kt                  # PrivGuard identity colors
 └── res/
