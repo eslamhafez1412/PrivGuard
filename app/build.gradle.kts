@@ -28,10 +28,11 @@ android {
 
     defaultConfig {
         applicationId = "com.eslam.privguard"
-        minSdk = 26 // Android 8.0 لدعم تصنيف التطبيقات (ApplicationInfo.category)
+        // مصفوفة CI تبني بقيم minSdk مختلفة للتحقق من التوافق؛ الافتراضي 26
+        minSdk = (project.findProperty("privguard.minSdk") as String?)?.toIntOrNull() ?: 26
         targetSdk = 35
-        versionCode = 16
-        versionName = "1.4.1"
+        versionCode = 18
+        versionName = "1.4.3"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -79,6 +80,7 @@ dependencies {
     // نواة أندرويد و Kotlin
     implementation("androidx.core:core-ktx:1.13.1")
     implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.8.4")
+    implementation("androidx.lifecycle:lifecycle-viewmodel-ktx:2.8.4")
     implementation("androidx.activity:activity-compose:1.9.1")
 
     // Jetpack Compose & Material 3
