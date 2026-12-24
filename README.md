@@ -178,8 +178,8 @@ docs/
 
 - Kotlin 2.0 وJetpack Compose (Material 3)
 - Room 2.6.1 للحفظ المحلي، وKotlin Coroutines
-- `minSdk 26` (أندرويد 8.0) · `targetSdk 35` · `compileSdk 35`
-- Gradle Wrapper 8.7 وAndroid Gradle Plugin 8.5.0
+- `minSdk 26` (أندرويد 8.0) · `targetSdk 36` · `compileSdk 36`
+- Gradle Wrapper 8.13 وAndroid Gradle Plugin 8.9.1
 
 ---
 
@@ -319,8 +319,8 @@ docs/
 
 - Kotlin 2.0 and Jetpack Compose (Material 3)
 - Room 2.6.1 for local storage, Kotlin Coroutines
-- `minSdk 26` (Android 8.0) · `targetSdk 35` · `compileSdk 35`
-- Gradle Wrapper 8.7 and Android Gradle Plugin 8.5.0
+- `minSdk 26` (Android 8.0) · `targetSdk 36` · `compileSdk 36`
+- Gradle Wrapper 8.13 and Android Gradle Plugin 8.9.1
 
 ---
 
