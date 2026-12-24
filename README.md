@@ -342,6 +342,12 @@ PrivGuard supports Android 8.0 (API 26) and above. Tried it on another device? O
 - **System apps:** PrivGuard excludes all system apps from the audit (any app flagged as a system app by Android), so the list only contains apps you installed yourself and stays focused and actionable. Manufacturer pre-installed apps flagged as system apps will not appear.
 - **If you decline usage access (`PACKAGE_USAGE_STATS`):** the basic audit still works and risk scores are calculated from granted permissions, but abandoned-app detection and its score boost are disabled, and a warning card at the top of the screen explains this with a button to enable it if you wish.
 
+## فيديو العرض · Demo video
+
+▶️ [شاهد فيديو عرض بريف جارد (34 ثانية)](docs/privguard-demo.mp4) — مركّب من لقطات حقيقية من التطبيق.
+
+▶️ [Watch the PrivGuard demo video (34s)](docs/privguard-demo.mp4) — composed from real in-app screenshots.
+
 ## لقطات الشاشة · Screenshots
 
 | عربي | English |
