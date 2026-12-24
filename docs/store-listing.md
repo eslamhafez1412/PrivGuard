@@ -6,12 +6,12 @@
 
 **اسم التطبيق:** بريف جارد: مدقق الخصوصية
 
-• فحص شامل ومحلي للصلاحيات. يحلل التطبيق جميع التطبيقات المثبتة على جهازك ويعرض الصلاحيات الحساسة الممنوحة لها (الكاميرا، الميكروفون، الموقع، جهات الاتصال، الرسائل) بوضوح تام.
+• فحص محلي للصلاحيات. يحلل التطبيق التطبيقات التي ثبّتها بنفسك (تطبيقات النظام مستثناة) ويعرض الصلاحيات الحساسة الممنوحة لها (الكاميرا، الميكروفون، الموقع، جهات الاتصال، الرسائل) بوضوح تام، ولا يبدأ أي فحص قبل موافقتك.
 • محرك التقييم الذكي واكتشاف التناقضات. يكتشف التطبيق التناقض المنطقي بين نوع التطبيق وصلاحياته (مثل لعبة تطلب قراءة جهات الاتصال أو الرسائل) ويمنح كل تطبيق درجة خطورة دقيقة.
 • كاشف التطبيقات المهجورة. يحدد التطبيقات التي لم تفتحها منذ أكثر من 30 يومًا وما زالت تحتفظ بصلاحيات حساسة في الخلفية.
-• مراقبة فورية للتطبيقات الجديدة. ينبهك تلقائيًا فور تثبيت أي تطبيق جديد يطلب صلاحيات خطيرة.
+• مراقبة التطبيقات الجديدة. ينبهك عند تثبيت تطبيق جديد يطلب صلاحيات حساسة، مع فصل المطلوبة عن الممنوحة فعليًا، ومسار احتياطي عند فتح التطبيق لو حُجب تنبيه الخلفية.
 • إلغاء الصلاحيات بضغطة زر. ينقلك مباشرة إلى صفحة إعدادات كل تطبيق لتعديل أو إلغاء الصلاحيات غير الضرورية بسهولة.
-• تصدير تقارير الخصوصية. احفظ أو شارك تقريرًا نصيًا مفصلًا لحالة أمان هاتفك في أي وقت.
+• تصدير تقارير الخصوصية. احفظ أو شارك تقريرًا نصيًا مفصلًا بمؤشر فحص تطبيقاتك ونطاقه في أي وقت.
 
 التزامنا الصارم بالخصوصية:
 • بدون إعلانات مزعجة.
@@ -38,7 +38,7 @@ Key Features of PrivGuard:
 • 100% On-Device Permission Audit. Scans all user-installed applications and clearly lists granted sensitive permissions (Camera, Microphone, Location, Contacts, SMS, Call Logs).
 • Smart Risk Scoring & Mismatch Detection. Flags illogical permission requests based on app categories (e.g., a game requesting access to SMS or Contacts) and assigns a clear risk score.
 • Abandoned App Detector. Identifies dormant apps unused for 30+ days that silently retain sensitive background permissions.
-• Real-Time Install Guard. Automatically audits newly installed apps and sends instant security alerts if high-risk permissions are requested.
+• Install Guard. Audits newly installed apps and alerts you, separating requested permissions from actually granted ones, with an on-open fallback if the background alert is blocked. No scan runs before your consent.
 • One-Tap Revoke Navigation. Deep-links directly to Android system app settings so you can review and revoke unnecessary permissions effortlessly.
 • Exportable Security Reports. Generate and share clean .txt privacy audit reports locally.
 Privacy First, Always:
