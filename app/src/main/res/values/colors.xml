@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- هوية PrivGuard المقاسة من الأيقونة والغلاف: كحلي غامق وسماوي مضيء وأخضر أمان -->
+    <color name="ic_launcher_background">#0B1D33</color>
+    <color name="privguard_bg">#081426</color>
+    <color name="privguard_surface">#0F2340</color>
+    <color name="privguard_card">#122A4A</color>
+    <color name="privguard_cyan">#22D3EE</color>
+    <color name="privguard_teal">#14B8C4</color>
+    <color name="privguard_green">#2EE6A8</color>
+    <color name="privguard_text">#F2F8FF</color>
+    <color name="privguard_muted">#A9C2D8</color>
+    <color name="privguard_outline">#2A4A6B</color>
+</resources>
