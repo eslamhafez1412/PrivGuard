@@ -52,23 +52,27 @@
 
 ## 10. لا ضمان
 
-يُقدَّم التطبيق «كما هو» دون أي ضمان من أي نوع، صريحًا كان أو ضمنيًا، بما في ذلك دقة درجات الخطورة أو اكتمال الفحص أو ملاءمته لغرض معيّن، في حدود ما تسمح به رخصة GPL v3 والقانون المعمول به.
+يُقدَّم التطبيق «كما هو» دون أي ضمان من أي نوع، صريحًا كان أو ضمنيًا، بما في ذلك دقة درجات الخطورة أو اكتمال الفحص أو ملاءمته لغرض معيّن، في حدود ما تسمح به رخصة GPL v3 وقانون جمهورية مصر العربية.
 
 ## 11. حدود المسؤولية
 
-في حدود ما يسمح به القانون، لا يتحمل المطوّر مسؤولية أي ضرر مباشر أو غير مباشر ينشأ عن استخدام التطبيق أو الاعتماد على نتائجه أو على قرارات صلاحيات اتخذتها بناءً عليه، ولا عن سلوك التطبيقات والخدمات الخارجية.
+في حدود ما يسمح به قانون جمهورية مصر العربية، لا يتحمل المطوّر مسؤولية أي ضرر مباشر أو غير مباشر ينشأ عن استخدام التطبيق أو الاعتماد على نتائجه أو على قرارات صلاحيات اتخذتها بناءً عليه، ولا عن سلوك التطبيقات والخدمات الخارجية.
 
 ## 12. إنهاء أو تقييد الوصول عند إساءة الاستخدام
 
-عند إساءة استخدام التطبيق الرسمي أو مستودع المشروع أو قنوات الدعم بما يخالف البند 3، يجوز للمطوّر تقييد وصولك إلى تلك القنوات أو إنهاؤه، بقدر ما يسمح به القانون ورخصة GPL v3، دون المساس بحقوقك في الكود المصدري الذي حصلت عليه بموجب الرخصة.
+عند إساءة استخدام التطبيق الرسمي أو مستودع المشروع أو قنوات الدعم بما يخالف البند 3، يجوز للمطوّر تقييد وصولك إلى تلك القنوات أو إنهاؤه، بقدر ما يسمح به قانون جمهورية مصر العربية ورخصة GPL v3، دون المساس بحقوقك في الكود المصدري الذي حصلت عليه بموجب الرخصة.
 
 ## 13. تعديل الشروط
 
 قد تُحدَّث شروط الاستخدام هذه من وقت لآخر. سننشر النسخة المحدّثة مع تاريخ سريان جديد، واستمرارك في استخدام التطبيق بعدها يعني قبولك التعديل.
 
-## 14. التواصل
+## 14. القانون الحاكم
 
-للأسئلة أو الإبلاغ عن مشكلة: https://github.com/eslamhafez1412/PrivGuard/issues
+تخضع شروط الاستخدام هذه لقانون جمهورية مصر العربية وتُفسَّر وفقًا له، مع حفظ الحقوق الإلزامية التي لا يجوز التنازل عنها للمستخدم بموجب قانون بلد إقامته إن وجدت.
+
+## 15. التواصل
+
+للأسئلة أو الإبلاغ عن مشكلة: eeslamhafez@gmail.com · https://github.com/eslamhafez1412/PrivGuard/issues
 
 ---
 
@@ -124,20 +128,24 @@ The PrivGuard name, app logo, and visual identity are not licensed as a brand fo
 
 ## 10. No warranty
 
-The app is provided "as is", without warranty of any kind, express or implied, including the accuracy of risk scores, the completeness of the audit, or fitness for a particular purpose, to the extent permitted by GPL v3 and applicable law.
+The app is provided "as is", without warranty of any kind, express or implied, including the accuracy of risk scores, the completeness of the audit, or fitness for a particular purpose, to the extent permitted by GPL v3 and the laws of the Arab Republic of Egypt.
 
 ## 11. Limitation of liability
 
-To the extent permitted by law, the developer is not liable for any direct or indirect damage arising from using the app, relying on its results, or permission decisions you make based on it, nor for the behavior of third-party apps and services.
+To the extent permitted by the laws of the Arab Republic of Egypt, the developer is not liable for any direct or indirect damage arising from using the app, relying on its results, or permission decisions you make based on it, nor for the behavior of third-party apps and services.
 
 ## 12. Termination or restriction for misuse
 
-If you misuse the official app, the project repository, or support channels in violation of clause 3, the developer may restrict or terminate your access to those channels, to the extent permitted by law and by GPL v3, without affecting your rights in source code you obtained under the licence.
+If you misuse the official app, the project repository, or support channels in violation of clause 3, the developer may restrict or terminate your access to those channels, to the extent permitted by the laws of the Arab Republic of Egypt and by GPL v3, without affecting your rights in source code you obtained under the licence.
 
 ## 13. Changes to these terms
 
 These Terms of Use may be updated from time to time. The updated version will be published with a new effective date, and continuing to use the app afterwards means you accept the change.
 
-## 14. Contact
+## 14. Governing law
 
-For questions or to report a problem: https://github.com/eslamhafez1412/PrivGuard/issues
+These Terms of Use are governed by and construed in accordance with the laws of the Arab Republic of Egypt, without prejudice to any mandatory rights that cannot be waived by the user under the law of their country of residence, if any.
+
+## 15. Contact
+
+For questions or to report a problem: eeslamhafez@gmail.com · https://github.com/eslamhafez1412/PrivGuard/issues
