@@ -20,8 +20,7 @@ jobs:
           java-version: '17'
           cache: gradle
 
-      - name: Build debug APK
+      - name: Unit tests and build debug APK
         run: |
           chmod +x gradlew
-          ./gradlew assembleDebug --stacktrace
-          
+          ./gradlew testDebugUnitTest assembleDebug --stacktrace
