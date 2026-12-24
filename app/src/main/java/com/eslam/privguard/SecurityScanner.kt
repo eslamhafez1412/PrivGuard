@@ -6,7 +6,6 @@ import android.app.usage.UsageStatsManager
 import android.content.Context
 import android.content.Intent
 import android.content.pm.ApplicationInfo
-import android.content.pm.PackageInfo
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Process
@@ -18,7 +17,8 @@ data class AppSecurityReport(
     val packageName: String,
     val dangerousPermissions: List<String>,
     val riskScore: Int, // من 0 إلى 100
-    val lastTimeUsed: Long = 0L
+    val lastTimeUsed: Long = 0L,
+    val firstInstallTime: Long = 0L
 )
 
 data class AbandonedAppRisk(
@@ -42,7 +42,15 @@ data class AppAuditResult(
     val lastTimeUsed: Long = 0L,
     val isNewAlert: Boolean = false,
     /** نوع تناقض فئة التطبيق مع صلاحياته إن وُجد: game/media/maps، والنص يترجم في الواجهة. */
-    val mismatchKind: String? = null
+    val mismatchKind: String? = null,
+    /** الصلاحيات الحساسة المطلوبة في المانيفست (ممنوحة أو لا). */
+    val requestedPermissionCodes: List<String> = permissionCodes,
+    /** الصلاحيات الحساسة الممنوحة فعليًا فقط. */
+    val grantedPermissionCodes: List<String> = permissionCodes,
+    /** حالة الاستخدام: نشط/مهجور/غير معروف عند غياب سجل الاستخدام. */
+    val usageState: UsageState = UsageState.UNKNOWN,
+    /** وقت أول تثبيت، لاكتشاف التطبيقات الجديدة عند فتح التطبيق. */
+    val firstInstallTime: Long = 0L
 )
 
 
@@ -68,21 +76,21 @@ fun scanInstalledApps(context: Context): List<AppSecurityReport> {
         if (isSystemApp) continue
 
         val appName = appInfo.loadLabel(pm).toString()
-        val requestedPermissions = pkg.requestedPermissions ?: emptyArray()
-        val requestedFlags = pkg.requestedPermissionsFlags ?: IntArray(requestedPermissions.size)
-
-        // تصفية الصلاحيات الحساسة الممنوحة فعلياً للتطبيق
-        val grantedSensitive = requestedPermissions.filterIndexed { index, perm ->
-            val isGranted = index < requestedFlags.size &&
-                (requestedFlags[index] and PackageInfo.REQUESTED_PERMISSION_GRANTED) != 0
-            isGranted && sensitiveList.contains(perm)
-        }
-
-        // حساب درجة الخطورة المبدئية
+        // فصل المطلوبة عن الممنوحة فعليًا؛ الدرجة من الممنوحة فقط
+        val (_, grantedSensitive) = splitRequestedAndGranted(
+            pkg.requestedPermissions ?: emptyArray(),
+            pkg.requestedPermissionsFlags,
+            sensitiveList
+        )
         val score = calculateRiskScore(grantedSensitive)
 
         if (grantedSensitive.isNotEmpty()) {
-            reportList.add(AppSecurityReport(appName, pkg.packageName, grantedSensitive, score))
+            reportList.add(
+                AppSecurityReport(
+                    appName, pkg.packageName, grantedSensitive, score,
+                    firstInstallTime = pkg.firstInstallTime
+                )
+            )
         }
     }
     return reportList.sortedByDescending { it.riskScore }
@@ -162,18 +170,14 @@ fun findAbandonedRiskyApps(
     val currentTime = System.currentTimeMillis()
     val abandonedList = mutableListOf<AbandonedAppRisk>()
 
+    val usageGranted = hasUsageStatsPermission(context)
     for (app in scannedApps) {
         val lastUsed = lastUsedMap[app.packageName] ?: 0L
-
-        // حساب عدد الأيام منذ آخر استخدام (إذا كان 0 فهذا يعني لم يُستخدم منذ أكثر من 90 يوماً)
-        val daysUnused = if (lastUsed == 0L) {
-            90L
-        } else {
-            TimeUnit.MILLISECONDS.toDays(currentTime - lastUsed)
-        }
-
-        // اعتبار التطبيق مهجوراً إذا مر عليه 30 يوماً فأكثر
-        if (daysUnused >= 30) {
+        // بلا سجل استخدام أو تاريخ تثبيت: «غير معروف» لا مهجور جزافًا
+        val (state, daysUnused) = classifyUsage(
+            lastUsed, app.firstInstallTime, currentTime, usageGranted
+        )
+        if (state == UsageState.ABANDONED) {
             // رفع درجة الخطورة بمقدار 25 نقطة لأن التطبيق مهجور ويملك صلاحيات
             val boostedScore = (app.riskScore + 25).coerceAtMost(100)
 
@@ -211,11 +215,9 @@ class SecurityScanner(private val context: Context) {
 
         return scanned.map { app ->
             val lastUsed = lastUsedMap[app.packageName] ?: 0L
-            val daysUnused = when {
-                !usageGranted -> 0L
-                lastUsed == 0L -> 90L
-                else -> TimeUnit.MILLISECONDS.toDays(now - lastUsed)
-            }
+            val (usageState, daysUnused) = classifyUsage(
+                lastUsed, app.firstInstallTime, now, usageGranted
+            )
             val mismatch = detectCategoryMismatch(pm, app.packageName, app.dangerousPermissions)
             var score = abandoned[app.packageName]?.updatedRiskScore ?: app.riskScore
             if (mismatch != null) score = (score + MISMATCH_BONUS).coerceAtMost(100)
@@ -229,7 +231,9 @@ class SecurityScanner(private val context: Context) {
                 riskScore = score,
                 daysUnused = daysUnused,
                 lastTimeUsed = lastUsed,
-                mismatchKind = mismatch
+                mismatchKind = mismatch,
+                usageState = usageState,
+                firstInstallTime = app.firstInstallTime
             )
         }.sortedByDescending { it.riskScore }
     }
@@ -258,8 +262,13 @@ class SecurityScanner(private val context: Context) {
             Manifest.permission.READ_SMS,
             Manifest.permission.READ_EXTERNAL_STORAGE
         )
-        val requestedSensitive = (pkg.requestedPermissions ?: emptyArray())
-            .filter { sensitiveList.contains(it) }
+        // فصل المطلوبة عن الممنوحة: التطبيق الجديد غالبًا لم يُمنح بعد،
+        // والتنبيه يجب أن يقول ذلك صراحة لا أن يدّعي المنح
+        val (requestedSensitive, grantedSensitive) = splitRequestedAndGranted(
+            pkg.requestedPermissions ?: emptyArray(),
+            pkg.requestedPermissionsFlags,
+            sensitiveList
+        )
         if (requestedSensitive.isEmpty()) return null
 
         val mismatch = detectCategoryMismatch(pm, packageName, requestedSensitive)
@@ -274,8 +283,34 @@ class SecurityScanner(private val context: Context) {
             riskScore = score,
             daysUnused = 0L,
             isNewAlert = true,
-            mismatchKind = mismatch
+            mismatchKind = mismatch,
+            requestedPermissionCodes = requestedSensitive,
+            grantedPermissionCodes = grantedSensitive,
+            usageState = UsageState.ACTIVE,
+            firstInstallTime = pkg.firstInstallTime
         )
+    }
+
+    /**
+     * اكتشاف احتياطي عند الفتح: كل تطبيق غير نظامي ثُبّت بعد خط
+     * الأساس ويطلب صلاحية حساسة، ممنوحة أو غير ممنوحة بعد.
+     * (الفحص الكامل وحده كان يفوّت غير الممنوحة ثم يتقدم وقت آخر فحص.)
+     */
+    fun findNewInstallsSince(baseline: Long): List<AppAuditResult> {
+        if (baseline <= 0L) return emptyList()
+        val pm = context.packageManager
+        return pm.getInstalledPackages(PackageManager.GET_PERMISSIONS)
+            .filter { pkg ->
+                val info = pkg.applicationInfo
+                info != null &&
+                    (info.flags and ApplicationInfo.FLAG_SYSTEM) == 0 &&
+                    pkg.packageName != context.packageName &&
+                    pkg.firstInstallTime > baseline
+            }
+            .mapNotNull { auditSinglePackage(it.packageName) }
+            .filter {
+                shouldAlertNewInstall(it.firstInstallTime, baseline, it.requestedPermissionCodes.size)
+            }
     }
 
     private fun detectCategoryMismatch(

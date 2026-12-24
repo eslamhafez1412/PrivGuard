@@ -40,11 +40,11 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -58,16 +58,14 @@ import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
-import com.eslam.privguard.data.AppDatabase
-import com.eslam.privguard.data.AuditedAppEntity
+import androidx.lifecycle.ViewModelProvider
+import com.eslam.privguard.data.ConsentGate
 import com.eslam.privguard.ui.AppRiskCard
 import com.eslam.privguard.ui.ProminentDisclosureDialog
 import com.eslam.privguard.ui.PrivGuardColors
 import com.eslam.privguard.ui.PrivGuardTheme
+import com.eslam.privguard.ui.AuditViewModel
 import com.eslam.privguard.ui.SecuritySummaryHeader
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 
 class MainActivity : ComponentActivity() {
 
@@ -111,26 +109,28 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun MainAppFlow() {
     val context = LocalContext.current
-    val prefs = remember { context.getSharedPreferences("privacy_prefs", Context.MODE_PRIVATE) }
-    var isDisclosureAccepted by remember { mutableStateOf(prefs.getBoolean("disclosure_accepted", false)) }
-    var hasUsagePermission by remember { mutableStateOf(hasUsageStatsPermission(context)) }
+    val activity = context as? ComponentActivity
+    // بوابة موافقة موحدة: لا فحص واجهة ولا خلفية قبل الموافقة
+    var isDisclosureAccepted by remember { mutableStateOf(ConsentGate.isAccepted(context)) }
+    val viewModel = remember(activity) {
+        activity?.let { ViewModelProvider(it)[AuditViewModel::class.java] }
+    }
 
     // تحديث حالة صلاحية الاستخدام عند عودة المستخدم من إعدادات النظام
-    val activity = context as? ComponentActivity
-    DisposableEffect(activity) {
+    DisposableEffect(activity, viewModel) {
         val observer = LifecycleEventObserver { _, event ->
             if (event == Lifecycle.Event.ON_RESUME) {
-                hasUsagePermission = hasUsageStatsPermission(context)
+                viewModel?.refreshUsagePermission()
             }
         }
         activity?.lifecycle?.addObserver(observer)
         onDispose { activity?.lifecycle?.removeObserver(observer) }
     }
 
-    if (!isDisclosureAccepted) {
+    if (!isDisclosureAccepted || viewModel == null) {
         ProminentDisclosureDialog(
             onAccept = {
-                prefs.edit().putBoolean("disclosure_accepted", true).apply()
+                ConsentGate.accept(context)
                 isDisclosureAccepted = true
             },
             onDecline = {
@@ -143,34 +143,19 @@ fun MainAppFlow() {
             }
         )
     } else {
-        FullDashboardScreen(
-            hasUsagePermission = hasUsagePermission,
-            onRequestUsagePermission = {
-                requestUsageStatsPermission(context)
-            },
-            onRefreshPermissionCheck = {
-                hasUsagePermission = hasUsageStatsPermission(context)
-            }
-        )
+        FullDashboardScreen(viewModel = viewModel)
     }
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun FullDashboardScreen(
-    hasUsagePermission: Boolean,
-    onRequestUsagePermission: () -> Unit,
-    onRefreshPermissionCheck: () -> Unit
-) {
+fun FullDashboardScreen(viewModel: AuditViewModel) {
     val context = LocalContext.current
-    val scope = rememberCoroutineScope()
-    val scanner = remember { SecurityScanner(context) }
-    val db = remember { AppDatabase.getDatabase(context) }
-
-    var allResults by remember { mutableStateOf<List<AppAuditResult>>(emptyList()) }
-    var isScanning by remember { mutableStateOf(true) }
-    var searchQuery by remember { mutableStateOf("") }
-    var selectedFilter by remember { mutableStateOf(0) }
+    val uiState by viewModel.uiState.collectAsState()
+    val hasUsagePermission = uiState.hasUsagePermission
+    val isScanning = uiState.isScanning
+    val searchQuery = uiState.searchQuery
+    val selectedFilter = uiState.selectedFilter
     val filterLabels = listOf(
         stringResource(R.string.filter_all),
         stringResource(R.string.filter_high_risk),
@@ -178,72 +163,15 @@ fun FullDashboardScreen(
         stringResource(R.string.filter_camera_mic)
     )
 
-    // دالة الفحص وحفظ النتائج في قاعدة البيانات
-    fun runScan() {
-        scope.launch {
-            isScanning = true
-            onRefreshPermissionCheck()
-            val results = withContext(Dispatchers.IO) {
-                val scanned = scanner.performFullAudit()
-                // حفظ النسخة في Room مع اكتشاف تغيير الصلاحيات منذ آخر فحص
-                scanned.map { app ->
-                    val previous = db.auditDao().getAppByPackage(app.packageName)
-                    val snapshot = app.permissionCodes.joinToString(", ")
-                    val permissionsChanged = previous != null &&
-                        previous.permissionsSnapshot != snapshot
-                    val keepAlert = (previous?.isNewAlert == true) || permissionsChanged
-                    db.auditDao().insertOrUpdate(
-                        AuditedAppEntity(
-                            packageName = app.packageName,
-                            appName = app.appName,
-                            riskScore = app.riskScore,
-                            permissionsSnapshot = snapshot,
-                            lastScannedTime = System.currentTimeMillis(),
-                            isNewAlert = keepAlert
-                        )
-                    )
-                    app.copy(isNewAlert = keepAlert)
-                }
-            }
-            allResults = results
-            isScanning = false
-        }
-    }
-
+    // الفحص وحالته في AuditViewModel/AuditRepository، لا في الواجهة
     LaunchedEffect(Unit) {
-        runScan()
+        if (uiState.results.isEmpty()) viewModel.runScan()
     }
 
-    // إعادة الفحص تلقائيًا عند تفعيل صلاحية سجل الاستخدام والعودة للتطبيق
-    LaunchedEffect(hasUsagePermission) {
-        if (hasUsagePermission && allResults.isNotEmpty()) {
-            runScan()
-        }
-    }
-
-    // حساب الإحصائيات للواجهة العلوية
-    val highRiskCount = allResults.count { it.riskScore >= 70 }
-    val abandonedCount = allResults.count { it.daysUnused >= 30 }
-    val overallSafety = if (allResults.isEmpty()) 100 else {
-        val avgRisk = allResults.map { it.riskScore }.average().toInt()
-        (100 - avgRisk).coerceIn(10, 100)
-    }
-
-    val filteredResults = remember(allResults, searchQuery, selectedFilter) {
-        allResults.filter { app ->
-            val matchesSearch = app.appName.contains(searchQuery, ignoreCase = true)
-            val matchesFilter = when (selectedFilter) {
-                1 -> app.riskScore >= 70
-                2 -> app.daysUnused >= 30
-                3 -> app.permissionCodes.any {
-                    it == Manifest.permission.CAMERA ||
-                        it == Manifest.permission.RECORD_AUDIO
-                }
-                else -> true
-            }
-            matchesSearch && matchesFilter
-        }
-    }
+    val highRiskCount = uiState.highRiskCount
+    val abandonedCount = uiState.abandonedCount
+    val auditIndex = uiState.auditIndex
+    val filteredResults = uiState.filteredResults
 
     val versionName = remember {
         try {
@@ -287,7 +215,7 @@ fun FullDashboardScreen(
                             fontWeight = FontWeight.Bold
                         )
                     }
-                    TextButton(onClick = { runScan() }) {
+                    TextButton(onClick = { viewModel.runScan() }) {
                         Text(stringResource(R.string.rescan_btn), color = PrivGuardColors.Cyan)
                     }
                     if (filteredResults.isNotEmpty()) {
@@ -336,10 +264,47 @@ fun FullDashboardScreen(
                 // 1. مؤشر الأمان الدائري والإحصائيات
                 item {
                     SecuritySummaryHeader(
-                        overallSafetyScore = overallSafety,
+                        auditIndex = auditIndex,
                         highRiskCount = highRiskCount,
                         abandonedCount = abandonedCount
                     )
+                }
+
+                // بطاقة آخر تنبيه + إشعار تجريبي لتشخيص التنبيه على الجهاز
+                item {
+                    Card(
+                        colors = CardDefaults.cardColors(containerColor = PrivGuardColors.Surface),
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Column(modifier = Modifier.padding(16.dp)) {
+                            Text(stringResource(R.string.alert_card_title), fontWeight = FontWeight.Bold, color = PrivGuardColors.Cyan)
+                            if (uiState.newlyInstalled.isNotEmpty()) {
+                                Text(
+                                    stringResource(
+                                        R.string.alert_new_apps,
+                                        uiState.newlyInstalled.joinToString { it.appName }
+                                    ),
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = PrivGuardColors.Warning
+                                )
+                            }
+                            Text(
+                                uiState.lastAlertEvent.ifEmpty { stringResource(R.string.alert_none_yet) },
+                                style = MaterialTheme.typography.bodySmall,
+                                color = PrivGuardColors.Muted
+                            )
+                            Spacer(modifier = Modifier.height(8.dp))
+                            Button(
+                                onClick = { viewModel.sendTestNotification() },
+                                colors = ButtonDefaults.buttonColors(
+                                    containerColor = PrivGuardColors.Cyan,
+                                    contentColor = PrivGuardColors.OnCyan
+                                )
+                            ) {
+                                Text(stringResource(R.string.alert_test_btn), fontWeight = FontWeight.Bold)
+                            }
+                        }
+                    }
                 }
 
                 // 2. تنبيه صلاحية سجل الاستخدام (إن لم تكن مفعلة)
@@ -359,7 +324,7 @@ fun FullDashboardScreen(
                                 )
                                 Spacer(modifier = Modifier.height(8.dp))
                                 Button(
-                                    onClick = onRequestUsagePermission,
+                                    onClick = { requestUsageStatsPermission(context) },
                                     colors = ButtonDefaults.buttonColors(
                                         containerColor = PrivGuardColors.Cyan,
                                         contentColor = PrivGuardColors.OnCyan
@@ -380,7 +345,7 @@ fun FullDashboardScreen(
                     Column {
                         OutlinedTextField(
                             value = searchQuery,
-                            onValueChange = { searchQuery = it },
+                            onValueChange = { viewModel.setSearchQuery(it) },
                             placeholder = {
                                 Text(
                                     stringResource(R.string.search_hint),
@@ -405,7 +370,7 @@ fun FullDashboardScreen(
                             filterLabels.forEachIndexed { index, label ->
                                 FilterChip(
                                     selected = selectedFilter == index,
-                                    onClick = { selectedFilter = index },
+                                    onClick = { viewModel.setSelectedFilter(index) },
                                     label = {
                                         Text(label, style = MaterialTheme.typography.labelSmall)
                                     },
@@ -432,14 +397,7 @@ fun FullDashboardScreen(
                     AppRiskCard(
                         app = app,
                         onRevokeClick = { openAppSettings(context, app.packageName) },
-                        onDismissAlert = {
-                            scope.launch(Dispatchers.IO) {
-                                db.auditDao().dismissAlert(app.packageName)
-                            }
-                            allResults = allResults.map {
-                                if (it.packageName == app.packageName) it.copy(isNewAlert = false) else it
-                            }
-                        }
+                        onDismissAlert = { viewModel.dismissAlert(app.packageName) }
                     )
                 }
 

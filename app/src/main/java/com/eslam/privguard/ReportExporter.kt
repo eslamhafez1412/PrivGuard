@@ -28,10 +28,10 @@ object ReportExporter {
         val ctx = AppLanguage.wrap(context)
         val date = SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.US).format(Date())
         val highRisk = results.count { it.riskScore >= 70 }
-        val abandoned = results.count { it.daysUnused >= 30 }
-        val overallSafety = if (results.isEmpty()) 100 else {
-            (100 - results.map { it.riskScore }.average().toInt()).coerceIn(10, 100)
-        }
+        val abandoned = results.count { it.usageState == UsageState.ABANDONED }
+        val overallSafety = computeAuditIndex(
+            results, hasUsageStatsPermission(context)
+        ).score
         val separator = if (AppLanguage.current(context) == "ar") "، " else ", "
         val sb = StringBuilder()
         sb.appendLine(ctx.getString(R.string.report_title))
@@ -54,7 +54,7 @@ object ReportExporter {
                     app.permissionCodes.joinToString(separator) { permissionLabel(ctx, it) }
                 )
             )
-            if (app.daysUnused >= 30) {
+            if (app.usageState == UsageState.ABANDONED) {
                 sb.appendLine(ctx.getString(R.string.report_abandoned_line, app.daysUnused))
             }
             app.mismatchKind?.let { kind ->
