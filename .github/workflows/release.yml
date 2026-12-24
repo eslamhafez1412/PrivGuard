@@ -17,6 +17,7 @@ jobs:
         with:
           distribution: temurin
           java-version: "17"
+          cache: gradle
 
       - name: Decode signing keystore
         env:
@@ -37,10 +38,19 @@ jobs:
           keyPassword=$KEY_PASSWORD
           EOF
 
-      - name: Test, lint and build signed release
+      - name: Configure Gradle memory
         run: |
+          printf '\norg.gradle.jvmargs=-Xmx4g -Dfile.encoding=UTF-8\n' >> gradle.properties
           chmod +x gradlew
-          ./gradlew testDebugUnitTest lintDebug assembleRelease bundleRelease --stacktrace
+
+      - name: Test and lint
+        run: ./gradlew testDebugUnitTest lintDebug --no-daemon
+
+      - name: Build signed APK
+        run: ./gradlew assembleRelease --no-daemon
+
+      - name: Build signed AAB
+        run: ./gradlew bundleRelease --no-daemon
 
       - name: Remove signing material
         if: always()
