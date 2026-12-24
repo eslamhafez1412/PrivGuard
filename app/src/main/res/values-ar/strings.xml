@@ -17,8 +17,10 @@
     <string name="usage_card_body">فعّل الوصول لسجل الاستخدام لاكتشاف التطبيقات المهجورة التي تتجسس في الخلفية</string>
     <string name="usage_enable_btn">تفعيل الصلاحية</string>
     <string name="empty_results">لا توجد تطبيقات مطابقة بصلاحيات حساسة ممنوحة. جهازك نظيف في هذا الفحص.</string>
-    <string name="safety_label">الأمان</string>
-    <string name="privacy_summary">ملخص حالة الخصوصية</string>
+    <string name="safety_label">مؤشر الفحص</string>
+    <string name="privacy_summary">فحص تطبيقاتك المثبتة</string>
+    <string name="audit_scope_line">النطاق: %1$d تطبيقًا مثبّتًا منك بصلاحيات حساسة ممنوحة؛ تطبيقات النظام مستثناة. اكتمال الفحص %2$d%%.</string>
+    <string name="usage_unknown_line">الاستخدام غير معروف: لا سجل استخدام متاح، فلا يُحسب هذا التطبيق مهجورًا.</string>
     <string name="stat_high_risk">خطر مرتفع</string>
     <string name="stat_abandoned">تطبيق مهجور</string>
     <string name="risk_high">خطر مرتفع</string>
@@ -54,7 +56,7 @@
     <string name="report_title">تقرير بريف جارد (PrivGuard) لتدقيق صلاحيات الهاتف</string>
     <string name="report_date">تاريخ الفحص: %1$s</string>
     <string name="report_local">الفحص محلي 100%% — لم تغادر أي بيانات هذا الجهاز.</string>
-    <string name="report_safety">نسبة أمان الهاتف: %1$d%%</string>
+    <string name="report_safety">مؤشر الفحص (تطبيقاتك المثبتة فقط، النظام مستثنى): %1$d%%</string>
     <string name="report_high">تطبيقات ذات خطر مرتفع: %1$d</string>
     <string name="report_abandoned">تطبيقات مهجورة بصلاحيات حساسة: %1$d</string>
     <string name="report_total">إجمالي التطبيقات ذات الصلاحيات الحساسة: %1$d</string>
@@ -69,6 +71,11 @@
     <string name="notif_channel_name">تنبيهات بريف جارد</string>
     <string name="notif_channel_desc">تنبيه فوري عند تثبيت تطبيق جديد بصلاحيات حساسة</string>
     <string name="notif_title">تطبيق جديد بصلاحيات حساسة: %1$s</string>
-    <string name="notif_text">درجة الخطورة %1$d/100 — %2$s</string>
-    <string name="notif_big">تم تثبيت %1$s وهو يملك صلاحيات حساسة ممنوحة: %2$s. افتح بريف جارد للمراجعة والإلغاء.</string>
+    <string name="notif_text">الخطورة لو مُنحت %1$d/100 — المطلوبة: %2$s. الممنوحة حتى الآن: %3$s.</string>
+    <string name="notif_big">تم تثبيت %1$s. الصلاحيات الحساسة التي يطلبها: %2$s. الممنوحة له حتى الآن: %3$s. افتح بريف جارد للمراجعة قبل منح أي شيء.</string>
+    <string name="notif_none_granted">لا شيء بعد</string>
+    <string name="alert_card_title">آخر تنبيه تثبيت</string>
+    <string name="alert_new_apps">تطبيقات جديدة منذ آخر فحص: %1$s</string>
+    <string name="alert_none_yet">لا حدث تنبيه مسجل بعد.</string>
+    <string name="alert_test_btn">ابعت إشعار تجريبي</string>
 </resources>
