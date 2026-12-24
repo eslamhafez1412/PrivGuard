@@ -2,7 +2,7 @@ import java.util.Properties
 
 // ملف build.gradle.kts (على مستوى التطبيق / Module :app)
 // جميع الاعتماديات المطلوبة لتشغيل Jetpack Compose (Material 3)، وRoom Database، وKotlin Coroutines،
-// مع إعدادات التوافق مع أندرويد 8 إلى أندرويد 15
+// مع إعدادات التوافق مع أندرويد 8 إلى أندرويد 16
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
@@ -24,15 +24,15 @@ if (hasReleaseSigning) {
 android {
     // معرّف الحزمة النهائي باسم المطوّر Eslam Hafez
     namespace = "com.eslam.privguard"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.eslam.privguard"
         // مصفوفة CI تبني بقيم minSdk مختلفة للتحقق من التوافق؛ الافتراضي 26
         minSdk = (project.findProperty("privguard.minSdk") as String?)?.toIntOrNull() ?: 26
-        targetSdk = 35
-        versionCode = 18
-        versionName = "1.4.3"
+        targetSdk = 36
+        versionCode = 19
+        versionName = "1.4.4"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
