@@ -93,6 +93,26 @@ Local-first Android privacy auditor — 100% offline, no servers, no tracking.
 
 ![رسم المعمارية](docs/architecture-diagram.png)
 
+### إزاي بنحسب درجة الخطورة؟
+
+كل صلاحية حساسة ممنوحة لها وزن: قراءة الرسائل 35، الميكروفون 25، الكاميرا 20، الموقع الدقيق 20، جهات الاتصال 15، والتخزين 10. مجموع الأوزان هو الدرجة بحد أقصى 100، ويُضاف 25 لو التطبيق مهجور من 30 يوم أو أكثر ولسه محتفظ بصلاحياته، و15 لو فئة التطبيق متناقضة مع صلاحياته (زي لعبة تطلب قراءة الرسائل). الدرجة تقدير إرشادي يساعدك ترتب المراجعة، مش حكم نهائي على نية أي تطبيق.
+
+### إيه اللي التطبيق مش بيعمله؟
+
+- مش بيلغي صلاحيات أي تطبيق بنفسه؛ أندرويد يمنع ده، فبينقلك لصفحة إعدادات التطبيق وتلغي بنفسك.
+- مش بيسرد التطبيقات المرتبطة بحسابك على Google أو Facebook ولا بيلغي وصولها؛ لا توجد واجهة رسمية لكده، والإلغاء من صفحاتهم الرسمية بنفسك.
+- مش بيجمع بيانات ولا يبعتها لأي خادم؛ مفيش صلاحية إنترنت أصلًا.
+- مش بيطلب كلمة سر أو توكن، ومش بديل عن حكمك: الدرجة إرشادية.
+- إلغاء صلاحية يوقف الوصول اللي جاي، ومش بيضمن حذف بيانات وصلت للتطبيق قبل الإلغاء.
+
+### التحقق من SHA-256
+
+نزّل ملف الـAPK من صفحة الإصدار، واحسب بصمته بأمر `sha256sum PrivGuard-v1.4.0-release.apk` على لينكس/ماك أو `Get-FileHash` على ويندوز، وقارنها بالبصمة المنشورة في ملاحظات الإصدار؛ لازم يتطابقوا حرفيًا.
+
+### الكود المصدري والبناء
+
+الكود كامل هنا: https://github.com/eslamhafez1412/PrivGuard — للبناء: JDK 17 وAndroid SDK، ثم `./gradlew assembleDebug` ويخرج الـAPK التجريبي في `app/build/outputs/apk/debug/app-debug.apk`.
+
 ### البناء والتشغيل
 
 المتطلبات: JDK 17 وAndroid SDK (أو Android Studio).
@@ -209,6 +229,26 @@ Only three, each with a stated reason:
 
 ![Architecture diagram](docs/architecture-diagram.png)
 
+### How is the risk score calculated?
+
+Each granted sensitive permission has a weight: SMS 35, microphone 25, camera 20, fine location 20, contacts 15, storage 10. The score is the sum, capped at 100, plus 25 if the app is abandoned for 30+ days while keeping its permissions, and plus 15 if the app category mismatches its permissions (e.g. a game asking to read SMS). The score is an advisory estimate to help you prioritise review, not a final verdict on any app's intent.
+
+### What PrivGuard does not do
+
+- It does not revoke other apps' permissions itself; Android forbids that, so it takes you to the app's system settings to revoke manually.
+- It does not list or revoke apps connected to your Google or Facebook account; no official API allows that — revoke from their official pages yourself.
+- It collects and sends no data anywhere; there is no internet permission at all.
+- It never asks for a password or token, and its score does not replace your judgment.
+- Revoking a permission stops future access; it does not guarantee deletion of data an app already received.
+
+### Verify the SHA-256
+
+Download the APK from the release page, hash it with `sha256sum PrivGuard-v1.4.0-release.apk` on Linux/macOS or `Get-FileHash` on Windows, and compare it with the fingerprint in the release notes; they must match exactly.
+
+### Source code and build
+
+Full source: https://github.com/eslamhafez1412/PrivGuard — to build: JDK 17 and the Android SDK, then `./gradlew assembleDebug`; the debug APK lands in `app/build/outputs/apk/debug/app-debug.apk`.
+
 ### Build and run
 
 Requirements: JDK 17 and the Android SDK (or Android Studio).
@@ -273,6 +313,14 @@ docs/
 - Gradle Wrapper 8.7 and Android Gradle Plugin 8.5.0
 
 ---
+
+## لقطات الشاشة · Screenshots
+
+| عربي | English |
+|---|---|
+| ![لوحة بريف جارد](docs/screenshots/ar-1-dashboard.jpg) | ![PrivGuard dashboard](docs/screenshots/en-1-dashboard.jpg) |
+| ![تطبيق مهجور](docs/screenshots/ar-2-abandoned.jpg) | ![Abandoned app](docs/screenshots/en-2-abandoned.jpg) |
+| ![فلتر كاميرا وميكروفون](docs/screenshots/ar-3-camera-mic.jpg) | ![Camera and mic filter](docs/screenshots/en-3-camera-mic.jpg) |
 
 ## Contributing & Security · المساهمة والأمان
 
