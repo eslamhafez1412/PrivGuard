@@ -28,7 +28,11 @@ fun ProminentDisclosureDialog(
         titleContentColor = PrivGuardColors.Text,
         textContentColor = PrivGuardColors.Muted,
         title = {
-            Text(stringResource(R.string.disclosure_title), fontWeight = FontWeight.Bold)
+            Column {
+                PrivGuardLogo(size = 56.dp)
+                Spacer(modifier = Modifier.height(12.dp))
+                Text(stringResource(R.string.disclosure_title), fontWeight = FontWeight.Bold)
+            }
         },
         text = {
             Column {
