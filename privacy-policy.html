@@ -1,73 +1,415 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Privacy Policy - PrivGuard</title>
-    <style>
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            line-height: 1.6;
-            color: #1e293b;
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 24px;
-            background-color: #f8fafc;
-        }
-        .container {
-            background: #ffffff;
-            padding: 32px;
-            border-radius: 12px;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-        }
-        h1 { color: #0f172a; border-bottom: 2px solid #10b981; padding-bottom: 10px; }
-        h2 { color: #0f172a; margin-top: 24px; }
-        .badge {
-            display: inline-block;
-            background: #d1fae5;
-            color: #065f46;
-            padding: 4px 12px;
-            border-radius: 20px;
-            font-weight: bold;
-            font-size: 0.9em;
-            margin-bottom: 16px;
-        }
-        ul { padding-left: 20px; }
-        li { margin-bottom: 8px; }
-        .footer { margin-top: 32px; font-size: 0.9em; color: #64748b; border-top: 1px solid #e2e8f0; padding-top: 16px; }
-    </style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="سياسة الخصوصية وشروط الاستخدام لتطبيق PrivGuard (بريف جارد) — Privacy Policy and Terms of Use for PrivGuard by Eslam Hafez. 100% on-device, no internet permission, no data collection." />
+<link rel="icon" href="docs/store/app-icon-512.png" />
+<title>PrivGuard — سياسة الخصوصية وشروط الاستخدام · Privacy Policy &amp; Terms of Use</title>
+<style>
+  :root{
+    --bg:#eef3f8; --card:#ffffff; --ink:#132433; --muted:#52687c;
+    --line:#d8e2ec; --navy:#0a1f38; --navy2:#0e2c4e;
+    --accent:#0a9d74; --accent-soft:#e2f5ee; --cyan:#0e7fa8;
+    --warn-bg:#fff7e8; --warn-line:#ecd9ae; --warn-ink:#6b5518;
+    --shadow:0 10px 30px rgba(10,31,56,.10);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#081726; --card:#0d2338; --ink:#e6f0f8; --muted:#9db4c8;
+      --line:#1e3a55; --navy:#06182c; --navy2:#0a2542;
+      --accent:#2ee6a8; --accent-soft:#0c2f2a; --cyan:#38c6e8;
+      --warn-bg:#2c2410; --warn-line:#5a4a1e; --warn-ink:#ecd9ae;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Segoe UI", Tahoma, "Noto Sans Arabic", system-ui, -apple-system, Arial, sans-serif;
+    line-height:1.85; font-size:17px;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  a{color:var(--cyan); text-decoration-thickness:1px; text-underline-offset:3px; overflow-wrap:anywhere}
+  a:hover{text-decoration-thickness:2px}
+  code{
+    font-family:ui-monospace, "Cascadia Mono", Consolas, monospace;
+    font-size:.88em; background:var(--accent-soft); color:var(--ink);
+    padding:.08em .4em; border-radius:6px; direction:ltr; unicode-bidi:embed;
+  }
+
+  /* ---------- header ---------- */
+  header{
+    background:linear-gradient(160deg, var(--navy2), var(--navy) 70%);
+    color:#eaf4fc; padding:34px 20px 30px; text-align:center;
+  }
+  header img{
+    width:104px; height:104px; border-radius:24px; display:block; margin:0 auto 16px;
+    box-shadow:0 12px 32px rgba(0,0,0,.45);
+  }
+  header h1{margin:0; font-size:clamp(26px,6vw,38px); line-height:1.35; font-weight:800}
+  header .sub{margin:8px auto 0; color:#b9d2e6; font-size:clamp(15px,3.6vw,18px); max-width:640px}
+  .chips{display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top:18px}
+  .chip{
+    border:1px solid rgba(255,255,255,.28); color:#dcecf8; border-radius:999px;
+    padding:5px 14px; font-size:14px; line-height:1.6; background:rgba(255,255,255,.06);
+  }
+  .chip b{color:#2ee6a8; font-weight:700}
+
+  /* ---------- language nav ---------- */
+  nav.lang{
+    position:sticky; top:0; z-index:10; background:var(--card);
+    border-bottom:1px solid var(--line); box-shadow:0 4px 14px rgba(10,31,56,.06);
+  }
+  nav.lang .row{
+    max-width:860px; margin:0 auto; padding:8px 16px;
+    display:flex; flex-wrap:wrap; gap:6px; justify-content:center;
+  }
+  nav.lang a{
+    color:var(--ink); text-decoration:none; font-weight:600; font-size:15px;
+    padding:8px 14px; border-radius:999px; min-height:38px; display:inline-flex; align-items:center;
+  }
+  nav.lang a:hover{background:var(--accent-soft)}
+  @media (max-width:640px){
+    nav.lang .row{display:grid; grid-template-columns:1fr 1fr; gap:4px; padding:6px 10px}
+    nav.lang a{font-size:13.5px; padding:6px 8px; min-height:36px; justify-content:center; text-align:center}
+  }
+  [id]{scroll-margin-top:118px}
+  @media (max-width:640px){ [id]{scroll-margin-top:96px} }
+
+  main{max-width:860px; margin:0 auto; padding:26px 16px 10px}
+  section.doc{
+    background:var(--card); border:1px solid var(--line); border-radius:18px;
+    box-shadow:var(--shadow); padding:clamp(20px,4.5vw,40px); margin-bottom:28px;
+  }
+  section.doc > h2{
+    margin:0 0 4px; font-size:clamp(22px,5vw,29px); line-height:1.45;
+    padding-bottom:14px; border-bottom:3px solid var(--accent);
+  }
+  .effective{color:var(--muted); font-size:15px; margin:10px 0 6px}
+  h3{font-size:19px; margin:30px 0 8px; line-height:1.55}
+  h3 .no{color:var(--accent); font-weight:800}
+  p{margin:8px 0}
+  ul{margin:8px 0; padding-inline-start:24px}
+  li{margin:6px 0}
+  .callout{
+    background:var(--accent-soft); border:1px solid var(--line);
+    border-radius:14px; padding:14px 18px; margin:16px 0;
+  }
+  .callout p{margin:4px 0}
+  .warn{background:var(--warn-bg); border-color:var(--warn-line); color:var(--warn-ink)}
+  .part-label{
+    display:inline-block; margin-top:34px; font-size:14px; font-weight:800;
+    letter-spacing:.02em; color:var(--accent);
+    border:1.5px solid var(--accent); border-radius:999px; padding:3px 14px;
+  }
+  .part-label + h3{margin-top:14px}
+  table{width:100%; border-collapse:collapse; margin:12px 0; font-size:15.5px}
+  th,td{border:1px solid var(--line); padding:9px 12px; text-align:start; vertical-align:top}
+  th{background:var(--accent-soft)}
+  @media (max-width:560px){
+    table,thead,tbody,tr,th,td{display:block}
+    thead{display:none}
+    tr{border:1px solid var(--line); border-radius:12px; margin-bottom:10px; padding:6px 4px}
+    td{border:none; padding:5px 12px}
+    td:first-child{font-weight:700}
+  }
+  footer{
+    max-width:860px; margin:0 auto; padding:6px 16px 44px;
+    color:var(--muted); font-size:15px; text-align:center; line-height:1.9;
+  }
+  @media print{
+    nav.lang{display:none}
+    body{background:#fff}
+    section.doc{box-shadow:none; break-inside:avoid-page}
+  }
+</style>
 </head>
 <body>
-    <div class="container">
-        <span class="badge">100% Offline &amp; Local Processing</span>
-        <h1>Privacy Policy for PrivGuard (بريف جارد)</h1>
-        <p><strong>Effective Date:</strong> December 24, 2026</p>
 
-        <p><strong>PrivGuard</strong> ("we", "our", or "us") is committed to protecting your digital privacy. This Privacy Policy explains how our Android application handles device information.</p>
+<header>
+  <img src="docs/store/app-icon-512.png" alt="شعار تطبيق PrivGuard — درع حماية · PrivGuard app icon" width="512" height="512" />
+  <h1>PrivGuard · بريف جارد</h1>
+  <p class="sub">سياسة الخصوصية وشروط الاستخدام<br />Privacy Policy &amp; Terms of Use</p>
+  <div class="chips">
+    <span class="chip">المطوّر: <bdi><b>Eslam Hafez</b></bdi></span>
+    <span class="chip">تاريخ السريان: <b>24 ديسمبر 2026</b></span>
+    <span class="chip" dir="ltr" lang="en">Effective: <b>December 24, 2026</b></span>
+    <span class="chip"><b>محلي بالكامل</b> · <bdi dir="ltr" lang="en"><b>100% on-device</b></bdi></span>
+    <span class="chip">الرخصة: <bdi dir="ltr"><b>GNU GPL v3</b></bdi></span>
+  </div>
+</header>
 
-        <h2>1. Zero Data Collection (Offline-First Architecture)</h2>
-        <p>PrivGuard operates <strong>100% locally on your device</strong>. We do not operate external servers, and we do not collect, transmit, store, sell, or share any personal data, device identifiers, usage logs, or installed application lists.</p>
+<nav class="lang" aria-label="التنقل بين اللغتين والأقسام · Language and section navigation">
+  <div class="row">
+    <a href="#ar-privacy">العربية: سياسة الخصوصية</a>
+    <a href="#ar-terms">العربية: شروط الاستخدام</a>
+    <a href="#en-privacy" lang="en">English: Privacy Policy</a>
+    <a href="#en-terms" lang="en">English: Terms of Use</a>
+  </div>
+</nav>
 
-        <h2>2. Sensitive Permissions Disclosure</h2>
-        <p>To perform its core security auditing functions on your device, PrivGuard requests the following permissions:</p>
-        <ul>
-            <li><strong>Installed Applications (<code>QUERY_ALL_PACKAGES</code>):</strong> Strictly used as the core functionality of PrivGuard to scan user-installed applications locally on your device, inspect their granted permissions, and calculate a local privacy risk score. This app inventory never leaves your phone.</li>
-            <li><strong>Usage Access (<code>PACKAGE_USAGE_STATS</code>):</strong> An optional permission used locally to detect abandoned or unused applications (30+ days) that still retain sensitive permissions, helping you revoke unnecessary access.</li>
-            <li><strong>Notifications (<code>POST_NOTIFICATIONS</code>):</strong> Used locally to alert you immediately when a newly installed app requests high-risk permissions.</li>
-        </ul>
+<main>
 
-        <h2>3. Local Storage</h2>
-        <p>Scan snapshots and risk scores are saved exclusively in a local database (Android Room) on your device's internal storage so you can track permission changes over time. Uninstalling the app permanently deletes all local records.</p>
+<!-- ===================== العربية ===================== -->
+<section class="doc" id="ar" lang="ar" dir="rtl" aria-labelledby="ar-title">
+  <h2 id="ar-title">النسخة العربية</h2>
+  <p class="effective">تطبيق <b>PrivGuard (بريف جارد)</b> — مدقق خصوصية وصلاحيات لأندرويد · معرّف الحزمة: <code>com.eslam.privguard</code> · المطوّر: <b>Eslam Hafez</b> · تاريخ السريان: <b>24 ديسمبر 2026</b></p>
 
-        <h2>4. Third-Party Services &amp; Ads</h2>
-        <p>PrivGuard contains no third-party advertising networks, analytics trackers, or external SDKs that harvest user data.</p>
+  <span class="part-label" id="ar-privacy">الجزء الأول</span>
+  <h3>سياسة الخصوصية</h3>
 
-        <h2>5. Contact Us</h2>
-        <p>If you have any questions or suggestions regarding this Privacy Policy, please contact the developer at: <strong>eeslamhafez@gmail.com</strong></p>
+  <div class="callout">
+    <p><b>الخلاصة:</b> بريف جارد يعمل محليًا بالكامل على جهازك. لا حسابات، لا خوادم، لا إعلانات، لا أدوات تتبع، ولا توجد فيه صلاحية <code>INTERNET</code> أصلًا، فلا تغادر أي بيانات هاتفك، ولا يُجمع أو يُشارك أي شيء مع أي طرف ثالث.</p>
+  </div>
 
-        <div class="footer">
-            &copy; 2026 PrivGuard (بريف جارد). All rights reserved.
-        </div>
-    </div>
+  <h3><span class="no">1.</span> ما الذي يقرأه التطبيق على جهازك؟</h3>
+  <ul>
+    <li><b>قائمة التطبيقات التي ثبّتها بنفسك</b> (تطبيقات النظام مستثناة) و<b>صلاحياتها الحساسة</b>، مع الفصل بين الصلاحيات المطلوبة والممنوحة فعليًا، وذلك لعرضها لك وحساب درجة خطورة إرشادية لكل تطبيق وكشف تناقض فئة التطبيق مع صلاحياته.</li>
+    <li><b>سجل الاستخدام (اختياري):</b> آخر مرة فُتح فيها كل تطبيق، لاكتشاف التطبيقات المهجورة منذ 30 يومًا أو أكثر وما زالت تحتفظ بصلاحيات حساسة. إن لم تفعّله يعمل الفحص الأساسي عاديًا.</li>
+    <li><b>التطبيقات المثبتة حديثًا:</b> لتنبيهك عند تثبيت تطبيق جديد يطلب صلاحيات حساسة، مع مسار احتياطي عند فتح التطبيق لو حُجب تنبيه الخلفية.</li>
+  </ul>
+  <p>كل هذه القراءة تتم داخل جهازك فقط، ولا تُرسل إلى أي مكان.</p>
+
+  <h3><span class="no">2.</span> الموافقة قبل أي فحص</h3>
+  <p>لا يعمل أي فحص قبل موافقتك على إفصاح الخصوصية داخل التطبيق عند أول تشغيل — بما فيه فحص الخلفية عند تثبيت تطبيق جديد. إن رفضت الإفصاح يُغلق التطبيق ولا يتم أي فحص.</p>
+
+  <h3><span class="no">3.</span> ما الذي لا يجمعه التطبيق؟</h3>
+  <ul>
+    <li>لا يجمع أي بيانات شخصية، ولا يطلب كلمة سر أو توكن أبدًا.</li>
+    <li>لا توجد حسابات مستخدمين، ولا إعلانات، ولا أدوات تتبع أو تحليلات خارجية.</li>
+    <li>لا توجد صلاحية <code>INTERNET</code> في التطبيق من الأساس، فلا يستطيع إرسال أي بيانات إلى خادم حتى لو أراد.</li>
+    <li>لا يشارك أي بيانات مع أي طرف ثالث.</li>
+  </ul>
+
+  <h3><span class="no">4.</span> الحفظ المحلي والتصدير بيدك</h3>
+  <ul>
+    <li>نتائج الفحص تُحفظ <b>محليًا على جهازك فقط</b> (قاعدة بيانات Room) لاكتشاف التطبيقات الجديدة أو التي تغيّرت صلاحياتها بعد تحديث.</li>
+    <li>تصدير تقرير الفحص يتم <b>بيدك أنت فقط</b> عبر مشاركة أندرويد، ولا يُرسل تلقائيًا إلى أي مكان. أنت من يختار وجهة التقرير إن شاركته، فانتبه لما يحتويه قبل مشاركته.</li>
+    <li>حذف التطبيق من جهازك يحذف بياناته المحلية المحفوظة معه وفق سلوك نظام أندرويد المعتاد.</li>
+  </ul>
+
+  <h3><span class="no">5.</span> الصلاحيات التي يطلبها بريف جارد نفسه</h3>
+  <p>ثلاث صلاحيات فقط، وكلها لسبب معلن:</p>
+  <table>
+    <thead><tr><th>الصلاحية</th><th>لماذا؟</th></tr></thead>
+    <tbody>
+      <tr><td><code>QUERY_ALL_PACKAGES</code></td><td>قراءة قائمة التطبيقات المثبتة وصلاحياتها — هذا هو جوهر عمل المدقق.</td></tr>
+      <tr><td><code>PACKAGE_USAGE_STATS</code></td><td>معرفة آخر مرة فُتح فيها كل تطبيق لاكتشاف التطبيقات المهجورة. اختيارية: بدونها يعمل الفحص الأساسي.</td></tr>
+      <tr><td><code>POST_NOTIFICATIONS</code></td><td>إشعار فوري عند تثبيت تطبيق جديد بصلاحيات حساسة (أندرويد 13 فأحدث).</td></tr>
+    </tbody>
+  </table>
+
+  <h3><span class="no">6.</span> تعديل سياسة الخصوصية</h3>
+  <p>قد تُحدَّث هذه السياسة من وقت لآخر. سننشر النسخة المحدّثة في هذه الصفحة مع تاريخ سريان جديد. وبما أن التطبيق لا يجمع بيانات أصلًا، فأي تغيير مستقبلي يمسّ الخصوصية سيُعلن هنا بوضوح قبل أن يسري.</p>
+
+  <h3><span class="no">7.</span> التواصل بشأن الخصوصية</h3>
+  <p>للأسئلة المتعلقة بالخصوصية افتح Issue في مستودع المشروع على GitHub: <a href="https://github.com/eslamhafez1412/PrivGuard/issues" dir="ltr">github.com/eslamhafez1412/PrivGuard/issues</a> — ولا ترسل أبدًا كلمة سر أو توكن أو بيانات شخصية حساسة في أي Issue.</p>
+
+  <span class="part-label" id="ar-terms">الجزء الثاني</span>
+  <h3>شروط الاستخدام</h3>
+
+  <h3><span class="no">1.</span> قبول الشروط</h3>
+  <p>باستخدامك تطبيق بريف جارد (PrivGuard) فأنت توافق على شروط الاستخدام هذه وعلى سياسة الخصوصية أعلاه. إن لم توافق، لا تستخدم التطبيق.</p>
+
+  <h3><span class="no">2.</span> وصف الخدمة</h3>
+  <p>بريف جارد أداة تدقيق خصوصية وصلاحيات تعمل محليًا بالكامل على جهاز أندرويد: تعرض التطبيقات التي ثبّتها وصلاحياتها الحساسة بلغة بسيطة، وتحسب درجة خطورة إرشادية، وتكشف التطبيقات المهجورة وتناقض الفئة، وتنبّهك عند تثبيت تطبيق جديد يطلب صلاحيات حساسة، وتنقلك إلى إعدادات النظام لمراجعة الصلاحيات بنفسك، وتتيح تصدير تقرير نصي بمشاركتك أنت. لا توجد حسابات ولا إعلانات ولا تتبع ولا صلاحية <code>INTERNET</code>، ولا يعمل أي فحص قبل موافقتك.</p>
+
+  <h3><span class="no">3.</span> الاستخدام المشروع ومنع الاستغلال وسوء الاستخدام</h3>
+  <p>التطبيق مخصص لمراجعة خصوصية جهازك أنت وحمايتها. يُمنع استخدام التطبيق أو تقاريره أو مستودع المشروع في أي مما يلي:</p>
+  <ul>
+    <li><b>التجسس أو المراقبة:</b> فحص جهاز شخص آخر أو تتبّع تطبيقاته وصلاحياته من غير موافقته الصريحة.</li>
+    <li><b>الإيذاء بالتقارير:</b> استخدام تقارير الفحص أو نتائجه في الابتزاز أو التحرش أو التهديد أو التمييز ضد أي شخص.</li>
+    <li><b>استغلال الثغرات:</b> استغلال أي ثغرة في التطبيق، أو تجاوز بوابة موافقة الخصوصية، أو تعطيل عمل التطبيق أو مستودع المشروع أو إساءة استخدام قنوات الدعم والإبلاغ (مثل الإغراق أو المحتوى المضلل).</li>
+    <li><b>الانتحال والتضليل:</b> انتحال اسم PrivGuard أو اسم المطوّر، أو تقديم نسخة معدّلة على أنها النسخة الرسمية، أو الإيحاء بأن المطوّر يؤيد منتجًا أو خدمة لا علاقة له بها.</li>
+    <li>أي استخدام يخالف القانون المعمول به.</li>
+  </ul>
+
+  <h3><span class="no">4.</span> مسؤوليتك عن قرارات الصلاحيات والنسخ الاحتياطي</h3>
+  <ul>
+    <li>قرار منح أي صلاحية أو إلغائها <b>قرارك وحدك</b>. التطبيق يعرض المعلومات ويرشدك إلى صفحة إعدادات النظام، والإلغاء الفعلي بيدك أنت.</li>
+    <li>راجع كل تطبيق قبل إلغاء صلاحياته، فقد تتوقف بعض مزاياه عن العمل. أنت مسؤول عن أي أثر يترتب على قراراتك، وعن الاحتفاظ بنسخ احتياطية من بياناتك المهمة قبل أي تغيير.</li>
+    <li>إلغاء صلاحية يوقف الوصول المستقبلي، لكنه <b>لا يضمن حذف بيانات وصلت إلى تطبيق آخر قبل الإلغاء</b> أو شاركها سابقًا؛ حذف تلك البيانات يخضع لسياسة ذلك التطبيق وطلبك المباشر منه.</li>
+  </ul>
+
+  <h3><span class="no">5.</span> حدود التطبيق ودرجة الخطورة</h3>
+  <ul>
+    <li>أندرويد يمنع أي تطبيق من إلغاء صلاحيات تطبيق آخر برمجيًا؛ بريف جارد <b>لا يلغي أي صلاحية تلقائيًا</b>، بل يكشف وينبّه وينقلك لصفحة الإعدادات.</li>
+    <li>لا يستطيع بريف جارد سرد التطبيقات المرتبطة بحسابك على Google أو Facebook أو إلغاء وصولها تلقائيًا؛ لا توجد واجهة برمجية عامة تسمح بذلك. إلغاء وصول تطبيقات الحسابات يتم من الصفحات الرسمية لGoogle وMeta بنفسك.</li>
+    <li><b>درجة الخطورة إرشادية</b> مبنية على أوزان الصلاحيات وعوامل مثل الهجر وتناقض الفئة، وليست حكمًا نهائيًا على نية أي تطبيق ولا بديلًا عن حكمك الشخصي.</li>
+    <li>التطبيقات والخدمات الخارجية التي يعرضها الفحص مسؤولية أصحابها وحدهم، ولا يتحمل المطوّر مسؤولية سلوكها أو سياساتها.</li>
+  </ul>
+
+  <h3><span class="no">6.</span> الإبلاغ المسؤول عن الثغرات</h3>
+  <p>إن اكتشفت ثغرة أمنية، أبلغ عنها بمسؤولية: استخدم قناة الإبلاغ الخاص في GitHub (Security Advisories) إن توفرت في المستودع، وإلا افتح Issue بوصف عام <b>من غير تفاصيل استغلال</b> عبر <a href="https://github.com/eslamhafez1412/PrivGuard/issues" dir="ltr">github.com/eslamhafez1412/PrivGuard/issues</a>. لا تنشر تفاصيل الاستغلال علنًا قبل إتاحة فرصة معقولة للإصلاح، ولا ترسل أبدًا كلمات سر أو توكنات في أي بلاغ.</p>
+
+  <h3><span class="no">7.</span> الملكية ورخصة الكود (GNU GPL v3)</h3>
+  <p>بريف جارد برنامج مفتوح المصدر، حقوق النشر © 2026 <b>Eslam Hafez</b>، والكود المصدري مرخّص برخصة <b>GNU GPL v3</b>. تمنحك الرخصة إذنًا مسبقًا باستخدام الكود ونسخه وتعديله وتوزيعه <b>بشرط الالتزام بشروطها</b>، ومنها: الحفاظ على إشعارات حقوق النشر والرخصة، وإتاحة الكود المصدري عند توزيع نسخ أو أعمال مشتقة، وترخيص الأعمال المشتقة برخصة GPL v3 نفسها، وبيان التعديلات التي أجريتها، وعدم فرض أي قيود إضافية على حقوق من يستلم الكود منك.</p>
+  <p>بناءً على ذلك يُمنع حذف اسم المطوّر أو حقوقه من إشعارات حقوق النشر والرخصة المطلوبة، أو ادعاء أن العمل عملك، أو تقديم نسخة معدّلة على أنها النسخة الرسمية. وفي المقابل لا تشترط هذه الشروط إذنًا منفصلًا من المطوّر ولا ذكرًا تسويقيًا بارزًا يتجاوز ما تطلبه رخصة GPL v3 نفسها.</p>
+  <div class="callout">
+    <p><b>توضيح مهم:</b> رخصة GPL v3 تحكم <b>الكود المصدري</b>. أما شروط الاستخدام هذه فتحكم استخدامك <b>التطبيق الرسمي</b> واسم PrivGuard وهويته، ولا تضيف أي قيد على حقوقك في الكود بموجب GPL v3 ولا تنتقص منها.</p>
+  </div>
+
+  <h3><span class="no">8.</span> الاسم واللوجو والهوية</h3>
+  <p>اسم <b>PrivGuard (بريف جارد)</b> ولوجو التطبيق وهويته البصرية ليست مرخّصة كعلامة للاستخدام المضلل. لا يجوز استخدامها بما يوحي بأن نسخة معدّلة أو منتجًا آخر هو الإصدار الرسمي أو مدعوم من المطوّر. هذا لا يقيّد حقوقك في الكود بموجب GPL v3؛ فإذا وزّعت نسخة معدّلة، قدّمها باسم وهوية لا يضللان المستخدمين بشأن مصدرها.</p>
+
+  <h3><span class="no">9.</span> الإصدار الحالي مجاني — وإصدارات مستقبلية محتملة</h3>
+  <div class="callout">
+    <p><b>الإصدار الحالي من بريف جارد مجاني ومفتوح المصدر برخصة GNU GPL v3.</b></p>
+  </div>
+  <p>يحتفظ المطوّر بحقه في تقديم إصدارات أو مزايا أو خدمات مستقبلية منفصلة — بما في ذلك إصدار أكثر تطورًا بمزايا إضافية <b>مدفوع</b> — بشروط خاصة بها تُعلن وقت تقديمها. هذا البند لا يعد بموعد أو سعر أو مزايا محددة، ولا يغيّر أو يلغي حقوقك في الإصدار المجاني مفتوح المصدر الحالي بموجب GPL v3.</p>
+
+  <h3><span class="no">10.</span> لا ضمان</h3>
+  <p>يُقدَّم التطبيق «كما هو» دون أي ضمان من أي نوع، صريحًا كان أو ضمنيًا، بما في ذلك دقة درجات الخطورة أو اكتمال الفحص أو ملاءمته لغرض معيّن، وذلك في حدود ما تسمح به رخصة GPL v3 والقانون المعمول به.</p>
+
+  <h3><span class="no">11.</span> حدود المسؤولية</h3>
+  <p>في حدود ما يسمح به القانون، لا يتحمل المطوّر مسؤولية أي ضرر مباشر أو غير مباشر ينشأ عن استخدام التطبيق أو الاعتماد على نتائجه أو على قرارات صلاحيات اتخذتها بناءً عليه، ولا عن سلوك التطبيقات والخدمات الخارجية.</p>
+
+  <h3><span class="no">12.</span> إنهاء أو تقييد الوصول عند إساءة الاستخدام</h3>
+  <p>عند إساءة استخدام التطبيق الرسمي أو مستودع المشروع أو قنوات الدعم بما يخالف البند 3، يجوز للمطوّر تقييد وصولك إلى تلك القنوات أو إنهاؤه (مثل إغلاق البلاغات المسيئة أو حظر حساب مسيء في المستودع)، وذلك بقدر ما يسمح به القانون ورخصة GPL v3. لا يمسّ ذلك حقوقك في الكود المصدري الذي حصلت عليه بموجب الرخصة.</p>
+
+  <h3><span class="no">13.</span> تعديل الشروط</h3>
+  <p>قد تُحدَّث شروط الاستخدام هذه من وقت لآخر. سننشر النسخة المحدّثة في هذه الصفحة مع تاريخ سريان جديد، واستمرارك في استخدام التطبيق بعدها يعني قبولك التعديل.</p>
+
+  <h3><span class="no">14.</span> التواصل</h3>
+  <p>للأسئلة أو الإبلاغ عن مشكلة: <a href="https://github.com/eslamhafez1412/PrivGuard/issues" dir="ltr">github.com/eslamhafez1412/PrivGuard/issues</a></p>
+</section>
+
+<!-- ===================== English ===================== -->
+<section class="doc" id="en" lang="en" dir="ltr" aria-labelledby="en-title">
+  <h2 id="en-title">English Version</h2>
+  <p class="effective"><b>PrivGuard</b> — an Android privacy and permission auditor · Package: <code>com.eslam.privguard</code> · Developer: <b>Eslam Hafez</b> · Effective date: <b>December 24, 2026</b></p>
+
+  <span class="part-label" id="en-privacy">Part One</span>
+  <h3>Privacy Policy</h3>
+
+  <div class="callout">
+    <p><b>In short:</b> PrivGuard works entirely on your device. No accounts, no servers, no ads, no tracking SDKs, and no <code>INTERNET</code> permission at all — no data ever leaves your phone, and nothing is collected or shared with any third party.</p>
+  </div>
+
+  <h3><span class="no">1.</span> What the app reads on your device</h3>
+  <ul>
+    <li><b>The apps you installed yourself</b> (system apps excluded) and their <b>sensitive permissions</b>, separating requested from actually granted permissions, to show them to you, compute an advisory risk score per app, and detect category mismatches.</li>
+    <li><b>Usage history (optional):</b> when each app was last opened, to flag apps abandoned for 30+ days that still hold sensitive permissions. The basic audit works without it.</li>
+    <li><b>Newly installed apps:</b> to alert you when a new app requesting sensitive permissions is installed, with an on-open fallback if the background alert is blocked.</li>
+  </ul>
+  <p>All of this reading happens on your device only and is sent nowhere.</p>
+
+  <h3><span class="no">2.</span> Consent before any scan</h3>
+  <p>No scan runs before you accept the in-app privacy disclosure on first launch — including the background new-install check. If you decline the disclosure, the app closes and no scan takes place.</p>
+
+  <h3><span class="no">3.</span> What the app does not collect</h3>
+  <ul>
+    <li>It collects no personal data and never asks for a password or token.</li>
+    <li>There are no user accounts, no ads, and no tracking or external analytics SDKs.</li>
+    <li>There is no <code>INTERNET</code> permission at all, so the app cannot send data to any server even if it wanted to.</li>
+    <li>It shares no data with any third party.</li>
+  </ul>
+
+  <h3><span class="no">4.</span> Local storage and export by your hand</h3>
+  <ul>
+    <li>Audit results are stored <b>locally on your device only</b> (Room database) to detect newly installed apps or permission changes after updates.</li>
+    <li>Report export happens <b>only when you share it yourself</b> through Android sharing; nothing is sent anywhere automatically. You choose the destination if you share a report, so check its contents first.</li>
+    <li>Uninstalling the app removes its locally stored data with it, per normal Android behavior.</li>
+  </ul>
+
+  <h3><span class="no">5.</span> Permissions PrivGuard itself requests</h3>
+  <p>Only three, each with a stated reason:</p>
+  <table>
+    <thead><tr><th>Permission</th><th>Why?</th></tr></thead>
+    <tbody>
+      <tr><td><code>QUERY_ALL_PACKAGES</code></td><td>Reading the installed-app list and their permissions — the core of the audit.</td></tr>
+      <tr><td><code>PACKAGE_USAGE_STATS</code></td><td>Knowing when each app was last opened, to detect abandoned apps. Optional: the basic audit works without it.</td></tr>
+      <tr><td><code>POST_NOTIFICATIONS</code></td><td>Instant alert when a new app with sensitive permissions is installed (Android 13+).</td></tr>
+    </tbody>
+  </table>
+
+  <h3><span class="no">6.</span> Changes to this Privacy Policy</h3>
+  <p>This policy may be updated from time to time. The updated version will be published on this page with a new effective date. Since the app collects no data at all, any future change affecting privacy will be announced here clearly before it takes effect.</p>
+
+  <h3><span class="no">7.</span> Privacy contact</h3>
+  <p>For privacy questions, open an issue in the project repository on GitHub: <a href="https://github.com/eslamhafez1412/PrivGuard/issues">github.com/eslamhafez1412/PrivGuard/issues</a> — and never send a password, token, or sensitive personal data in any issue.</p>
+
+  <span class="part-label" id="en-terms">Part Two</span>
+  <h3>Terms of Use</h3>
+
+  <h3><span class="no">1.</span> Acceptance</h3>
+  <p>By using PrivGuard you agree to these Terms of Use and to the Privacy Policy above. If you do not agree, do not use the app.</p>
+
+  <h3><span class="no">2.</span> Description of the service</h3>
+  <p>PrivGuard is a privacy and permission auditing tool that runs entirely on your Android device: it lists the apps you installed and their sensitive permissions in plain language, computes an advisory risk score, flags abandoned apps and category mismatches, alerts you when a newly installed app requests sensitive permissions, takes you to system settings to review permissions yourself, and lets you export a text report by sharing it yourself. There are no accounts, no ads, no tracking, and no <code>INTERNET</code> permission, and no scan runs before your consent.</p>
+
+  <h3><span class="no">3.</span> Lawful use; no exploitation or misuse</h3>
+  <p>The app is meant for reviewing and protecting the privacy of your own device. You must not use the app, its reports, or the project repository for any of the following:</p>
+  <ul>
+    <li><b>Spying or surveillance:</b> auditing another person's device, or tracking their apps and permissions, without their explicit consent.</li>
+    <li><b>Harm through reports:</b> using audit reports or results for blackmail, harassment, threats, or discrimination against any person.</li>
+    <li><b>Exploiting vulnerabilities:</b> exploiting any flaw in the app, bypassing the privacy consent gate, disrupting the app or the project repository, or abusing support and reporting channels (such as flooding or misleading reports).</li>
+    <li><b>Impersonation and deception:</b> impersonating PrivGuard or the developer, presenting a modified version as the official release, or implying the developer endorses a product or service they are not involved with.</li>
+    <li>Any use that violates applicable law.</li>
+  </ul>
+
+  <h3><span class="no">4.</span> Your responsibility for permission decisions and backups</h3>
+  <ul>
+    <li>The decision to grant or revoke any permission is <b>yours alone</b>. The app presents information and routes you to the system settings page; the actual revocation is done by you.</li>
+    <li>Review each app before revoking its permissions, as some of its features may stop working. You are responsible for any consequences of your decisions, and for keeping backups of your important data before making changes.</li>
+    <li>Revoking a permission stops future access, but it <b>does not guarantee deletion of data another app already received</b> or previously shared; deleting that data is governed by that app's policy and your direct request to it.</li>
+  </ul>
+
+  <h3><span class="no">5.</span> App limits and the risk score</h3>
+  <ul>
+    <li>Android does not allow any app to programmatically revoke another app's permissions. PrivGuard <b>never revokes anything automatically</b>; it detects, warns, and routes you to system settings.</li>
+    <li>PrivGuard cannot list apps connected to your Google or Facebook account or revoke their access automatically; no public API allows an external app to do that. Account-level access must be revoked by you on the official Google and Meta pages.</li>
+    <li>The <b>risk score is advisory</b>, based on permission weights and factors such as abandonment and category mismatch. It is not a final verdict on any app's intent and does not replace your own judgment.</li>
+    <li>Third-party apps and services shown in the audit are the sole responsibility of their owners; the developer is not responsible for their behavior or policies.</li>
+  </ul>
+
+  <h3><span class="no">6.</span> Responsible disclosure of vulnerabilities</h3>
+  <p>If you find a security vulnerability, report it responsibly: use GitHub's private reporting channel (Security Advisories) if available in the repository, otherwise open an issue with a general description <b>without exploitation details</b> at <a href="https://github.com/eslamhafez1412/PrivGuard/issues">github.com/eslamhafez1412/PrivGuard/issues</a>. Do not publish exploitation details publicly before allowing a reasonable opportunity to fix them, and never send passwords or tokens in any report.</p>
+
+  <h3><span class="no">7.</span> Ownership and code licence (GNU GPL v3)</h3>
+  <p>PrivGuard is open-source software, Copyright © 2026 <b>Eslam Hafez</b>, and its source code is licensed under the <b>GNU GPL v3</b>. The licence grants you advance permission to use, copy, modify, and distribute the code <b>provided you comply with its terms</b>, including: keeping copyright and licence notices intact, making source code available when distributing copies or derivative works, licensing derivative works under GPL v3 itself, stating the changes you made, and imposing no further restrictions on the rights of those who receive the code from you.</p>
+  <p>Accordingly, you must not remove the developer's name or rights from the required copyright and licence notices, claim the work as your own, or present a modified version as the official release. Conversely, these terms do not require separate permission from the developer, nor prominent marketing attribution beyond what GPL v3 itself requires.</p>
+  <div class="callout">
+    <p><b>Important distinction:</b> GPL v3 governs the <b>source code</b>. These Terms of Use govern your use of the <b>official app</b> and the PrivGuard name and identity, and they add no restriction on, and do not diminish, your rights in the code under GPL v3.</p>
+  </div>
+
+  <h3><span class="no">8.</span> Name, logo, and identity</h3>
+  <p>The <b>PrivGuard</b> name, app logo, and visual identity are not licensed as a brand for misleading use. They must not be used in a way that suggests a modified version or another product is the official release or is endorsed by the developer. This does not restrict your rights in the code under GPL v3; if you distribute a modified version, present it under a name and identity that do not mislead users about its origin.</p>
+
+  <h3><span class="no">9.</span> Current edition is free — possible future editions</h3>
+  <div class="callout">
+    <p><b>The current edition of PrivGuard is free and open source under the GNU GPL v3.</b></p>
+  </div>
+  <p>The developer reserves the right to offer separate future editions, features, or services — including a more advanced edition with additional features that is <b>paid</b> — under their own terms announced when offered. This clause promises no date, price, or specific features, and it does not change or cancel your rights in the current free open-source edition under GPL v3.</p>
+
+  <h3><span class="no">10.</span> No warranty</h3>
+  <p>The app is provided "as is", without warranty of any kind, express or implied, including the accuracy of risk scores, the completeness of the audit, or fitness for a particular purpose, to the extent permitted by GPL v3 and applicable law.</p>
+
+  <h3><span class="no">11.</span> Limitation of liability</h3>
+  <p>To the extent permitted by law, the developer is not liable for any direct or indirect damage arising from using the app, relying on its results, or permission decisions you make based on it, nor for the behavior of third-party apps and services.</p>
+
+  <h3><span class="no">12.</span> Termination or restriction for misuse</h3>
+  <p>If you misuse the official app, the project repository, or support channels in violation of clause 3, the developer may restrict or terminate your access to those channels (such as closing abusive reports or blocking an abusive account in the repository), to the extent permitted by law and by GPL v3. This does not affect your rights in source code you obtained under the licence.</p>
+
+  <h3><span class="no">13.</span> Changes to these terms</h3>
+  <p>These Terms of Use may be updated from time to time. The updated version will be published on this page with a new effective date, and continuing to use the app afterwards means you accept the change.</p>
+
+  <h3><span class="no">14.</span> Contact</h3>
+  <p>For questions or to report a problem: <a href="https://github.com/eslamhafez1412/PrivGuard/issues">github.com/eslamhafez1412/PrivGuard/issues</a></p>
+</section>
+
+</main>
+
+<footer>
+  <p>PrivGuard · بريف جارد — © 2026 Eslam Hafez · GNU GPL v3<br />
+  <a href="https://github.com/eslamhafez1412/PrivGuard" dir="ltr">github.com/eslamhafez1412/PrivGuard</a> ·
+  <a href="https://github.com/eslamhafez1412/PrivGuard/issues" dir="ltr">Issues / البلاغات</a></p>
+  <p>تاريخ السريان: 24 ديسمبر 2026 · Effective date: December 24, 2026</p>
+</footer>
+
 </body>
 </html>
