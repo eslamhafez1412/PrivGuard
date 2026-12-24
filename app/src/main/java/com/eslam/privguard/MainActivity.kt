@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -63,6 +64,7 @@ import com.eslam.privguard.data.ConsentGate
 import com.eslam.privguard.ui.AppRiskCard
 import com.eslam.privguard.ui.ProminentDisclosureDialog
 import com.eslam.privguard.ui.PrivGuardColors
+import com.eslam.privguard.ui.PrivGuardLogo
 import com.eslam.privguard.ui.PrivGuardTheme
 import com.eslam.privguard.ui.AuditViewModel
 import com.eslam.privguard.ui.SecuritySummaryHeader
@@ -191,17 +193,23 @@ fun FullDashboardScreen(viewModel: AuditViewModel) {
                     actionIconContentColor = PrivGuardColors.Cyan
                 ),
                 title = {
-                    Column {
-                        Text(
-                            stringResource(R.string.dashboard_title),
-                            fontWeight = FontWeight.Bold,
-                            color = PrivGuardColors.Cyan
-                        )
-                        Text(
-                            stringResource(R.string.dashboard_subtitle),
-                            style = MaterialTheme.typography.labelSmall,
-                            color = PrivGuardColors.Muted
-                        )
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        PrivGuardLogo(size = 36.dp)
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Column {
+                            Text(
+                                stringResource(R.string.dashboard_title),
+                                fontWeight = FontWeight.Bold,
+                                color = PrivGuardColors.Cyan,
+                                maxLines = 1
+                            )
+                            Text(
+                                stringResource(R.string.dashboard_subtitle),
+                                style = MaterialTheme.typography.labelSmall,
+                                color = PrivGuardColors.Muted,
+                                maxLines = 1
+                            )
+                        }
                     }
                 },
                 actions = {
