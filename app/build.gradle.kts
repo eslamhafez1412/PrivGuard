@@ -98,4 +98,7 @@ dependencies {
 
     // مكتبة Coroutines للعمليات غير المتزامنة
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1")
+
+    // اختبارات وحدة لمعادلة الخطورة
+    testImplementation("junit:junit:4.13.2")
 }
