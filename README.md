@@ -314,6 +314,34 @@ docs/
 
 ---
 
+### اتجرّب على إيه؟ · Tested on
+
+| الجهاز / Device | أندرويد / Android | النسخة / Version |
+|---|---|---|
+| OPPO Reno6 5G | Android 12 (ColorOS 12) | 1.4.0 |
+
+التطبيق يدعم أندرويد 8.0 (API 26) فأحدث. لو جرّبته على جهاز تاني، افتح Issue باسم الجهاز وإصدار أندرويد ونتيجتك ونضيفه هنا.
+
+### توضيحات مهمة
+
+- **تطبيقات النظام:** بريف جارد بيستثني تطبيقات النظام كلها من الفحص (أي تطبيق معلّم كتطبيق نظام في أندرويد)، فالقائمة فيها التطبيقات اللي ثبّتها بنفسك بس، عشان النتيجة تبقى مركزة وقابلة للتصرف. التطبيقات المثبتة مسبقًا من الشركة المصنعة والمعلّمة كتطبيقات نظام مش هتظهر.
+- **لو رفضت صلاحية سجل الاستخدام (`PACKAGE_USAGE_STATS`):** الفحص الأساسي بيشتغل عادي ودرجات الخطورة بتتحسب من الصلاحيات الممنوحة، لكن كشف التطبيقات المهجورة وزيادة درجتها بيقف، وبتظهر بطاقة تنبيه أعلى الشاشة بتشرح كده وفيها زر للتفعيل لو حبيت.
+
+---
+
+### Tested on
+
+| Device | Android | Version |
+|---|---|---|
+| OPPO Reno6 5G | Android 12 (ColorOS 12) | 1.4.0 |
+
+PrivGuard supports Android 8.0 (API 26) and above. Tried it on another device? Open an issue with the device, Android version, and your result, and we will add it here.
+
+### Important clarifications
+
+- **System apps:** PrivGuard excludes all system apps from the audit (any app flagged as a system app by Android), so the list only contains apps you installed yourself and stays focused and actionable. Manufacturer pre-installed apps flagged as system apps will not appear.
+- **If you decline usage access (`PACKAGE_USAGE_STATS`):** the basic audit still works and risk scores are calculated from granted permissions, but abandoned-app detection and its score boost are disabled, and a warning card at the top of the screen explains this with a button to enable it if you wish.
+
 ## لقطات الشاشة · Screenshots
 
 | عربي | English |
