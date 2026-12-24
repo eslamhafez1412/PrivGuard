@@ -34,7 +34,7 @@
     <string name="footer_line">PrivGuard • Developer: Eslam Hafez • Version %1$s</string>
     <string name="disclosure_title">Privacy &amp; Data Protection Disclosure</string>
     <string name="disclosure_body1">To analyze your device security, the app reads the list of installed apps and their usage history.</string>
-    <string name="disclosure_body2">• 100%% local processing: all scanning happens on your phone and no data or app lists are sent to any external server.</string>
+    <string name="disclosure_body2" formatted="false">• 100% local processing: all scanning happens on your phone and no data or app lists are sent to any external server.</string>
     <string name="disclosure_body3">• Sole purpose: detect sensitive permissions and abandoned apps so you can revoke them.</string>
     <string name="disclosure_accept">I agree, start scanning</string>
     <string name="disclosure_decline">Decline</string>
@@ -55,7 +55,7 @@
     <string name="mismatch_maps">Mismatch: a maps app requests SMS or contacts access without a clear reason.</string>
     <string name="report_title">PrivGuard phone permission audit report</string>
     <string name="report_date">Scan date: %1$s</string>
-    <string name="report_local">100%% local scan — no data left this device.</string>
+    <string name="report_local" formatted="false">100% local scan — no data left this device.</string>
     <string name="report_safety">Audit index (user-installed apps only, system apps excluded): %1$d%%</string>
     <string name="report_high">High-risk apps: %1$d</string>
     <string name="report_abandoned">Abandoned apps with sensitive permissions: %1$d</string>
