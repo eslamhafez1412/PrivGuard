@@ -362,6 +362,7 @@ PrivGuard supports Android 8.0 (API 26) and above. Tried it on another device? O
 
 | عربي | English |
 |---|---|
+| ![شاشة إفصاح بريف جارد](docs/screenshots/ar-4-disclosure.jpg) | ![PrivGuard disclosure screen](docs/screenshots/en-4-disclosure.jpg) |
 | ![لوحة بريف جارد](docs/screenshots/ar-1-dashboard.jpg) | ![PrivGuard dashboard](docs/screenshots/en-1-dashboard.jpg) |
 | ![تطبيق مهجور](docs/screenshots/ar-2-abandoned.jpg) | ![Abandoned app](docs/screenshots/en-2-abandoned.jpg) |
 | ![فلتر كاميرا وميكروفون](docs/screenshots/ar-3-camera-mic.jpg) | ![Camera and mic filter](docs/screenshots/en-3-camera-mic.jpg) |
