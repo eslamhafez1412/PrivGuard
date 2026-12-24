@@ -17,8 +17,10 @@
     <string name="usage_card_body">Enable usage access to detect abandoned apps that spy in the background</string>
     <string name="usage_enable_btn">Enable access</string>
     <string name="empty_results">No matching apps with granted sensitive permissions. Your device is clean in this scan.</string>
-    <string name="safety_label">Safe</string>
-    <string name="privacy_summary">Privacy status summary</string>
+    <string name="safety_label">Audit index</string>
+    <string name="privacy_summary">User-installed apps audit</string>
+    <string name="audit_scope_line">Scope: %1$d user-installed apps with granted sensitive permissions; system apps excluded. Scan completeness %2$d%%.</string>
+    <string name="usage_unknown_line">Usage unknown: no usage record available, so this app is not counted as abandoned.</string>
     <string name="stat_high_risk">High risk</string>
     <string name="stat_abandoned">Abandoned apps</string>
     <string name="risk_high">High risk</string>
@@ -54,7 +56,7 @@
     <string name="report_title">PrivGuard phone permission audit report</string>
     <string name="report_date">Scan date: %1$s</string>
     <string name="report_local">100%% local scan — no data left this device.</string>
-    <string name="report_safety">Phone safety score: %1$d%%</string>
+    <string name="report_safety">Audit index (user-installed apps only, system apps excluded): %1$d%%</string>
     <string name="report_high">High-risk apps: %1$d</string>
     <string name="report_abandoned">Abandoned apps with sensitive permissions: %1$d</string>
     <string name="report_total">Total apps with sensitive permissions: %1$d</string>
@@ -69,6 +71,11 @@
     <string name="notif_channel_name">PrivGuard alerts</string>
     <string name="notif_channel_desc">Instant alert when a new app with sensitive permissions is installed</string>
     <string name="notif_title">New app with sensitive permissions: %1$s</string>
-    <string name="notif_text">Risk score %1$d/100 — %2$s</string>
-    <string name="notif_big">%1$s was installed and holds granted sensitive permissions: %2$s. Open PrivGuard to review and revoke.</string>
+    <string name="notif_text">Risk if granted %1$d/100 — requested: %2$s. Granted so far: %3$s.</string>
+    <string name="notif_big">%1$s was installed. Sensitive permissions it requests: %2$s. Granted so far: %3$s. Open PrivGuard to review before granting anything.</string>
+    <string name="notif_none_granted">none yet</string>
+    <string name="alert_card_title">Last install alert</string>
+    <string name="alert_new_apps">Newly installed since last scan: %1$s</string>
+    <string name="alert_none_yet">No alert event recorded yet.</string>
+    <string name="alert_test_btn">Send test notification</string>
 </resources>
