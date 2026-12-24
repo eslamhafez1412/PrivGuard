@@ -5,7 +5,11 @@
 # PrivGuard — بريف جارد
 
 **Permission Auditor · مدقق الخصوصية والصلاحيات**
-
+[![Android CI](https://github.com/eslamhafez1412/PrivGuard/actions/workflows/android.yml/badge.svg)](https://github.com/eslamhafez1412/PrivGuard/actions/workflows/android.yml)
+[![License: GPL v3](https://img.shields.io/badge/license-GPL--3.0-blue.svg)](LICENSE)
+[![Platform](https://img.shields.io/badge/platform-Android%208.0%2B-green.svg)](https://github.com/eslamhafez1412/PrivGuard/releases/tag/v1.4.0)
+[![Kotlin](https://img.shields.io/badge/Kotlin-2.0-purple.svg)](https://kotlinlang.org)
+[![Release](https://img.shields.io/github/v/release/eslamhafez1412/PrivGuard)](https://github.com/eslamhafez1412/PrivGuard/releases/tag/v1.4.0)
 Local-first Android privacy auditor — 100% offline, no servers, no tracking.
 مدقق خصوصية لأندرويد يعمل محليًا بالكامل — دون إنترنت، دون خوادم، دون تتبع.
 
