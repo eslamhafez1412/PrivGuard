@@ -41,6 +41,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.eslam.privguard.AppAuditResult
+import com.eslam.privguard.UsageState
 import com.eslam.privguard.R
 
 private fun riskColor(score: Int): Color = when {
@@ -197,13 +198,21 @@ fun AppRiskCard(
                 }
             }
 
-            if (app.daysUnused >= 30) {
+            if (app.usageState == UsageState.ABANDONED) {
                 Spacer(modifier = Modifier.height(6.dp))
                 Text(
                     stringResource(R.string.abandoned_line, app.daysUnused),
                     color = PrivGuardColors.Warning,
                     style = MaterialTheme.typography.bodySmall,
                     fontWeight = FontWeight.SemiBold
+                )
+            }
+            if (app.usageState == UsageState.UNKNOWN) {
+                Spacer(modifier = Modifier.height(6.dp))
+                Text(
+                    stringResource(R.string.usage_unknown_line),
+                    color = PrivGuardColors.Muted,
+                    style = MaterialTheme.typography.bodySmall
                 )
             }
             app.mismatchKind?.let { kind ->

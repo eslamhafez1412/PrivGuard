@@ -29,14 +29,16 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.eslam.privguard.AuditIndex
 import com.eslam.privguard.R
 
 @Composable
 fun SecuritySummaryHeader(
-    overallSafetyScore: Int,
+    auditIndex: AuditIndex,
     highRiskCount: Int,
     abandonedCount: Int
 ) {
+    val overallSafetyScore = auditIndex.score
     val animatedProgress by animateFloatAsState(
         targetValue = overallSafetyScore / 100f,
         animationSpec = tween(durationMillis = 1000),
@@ -105,6 +107,17 @@ fun SecuritySummaryHeader(
                     StatBadge(count = highRiskCount, label = stringResource(R.string.stat_high_risk), color = PrivGuardColors.Danger)
                     StatBadge(count = abandonedCount, label = stringResource(R.string.stat_abandoned), color = PrivGuardColors.Warning)
                 }
+
+                // نطاق الفحص الحقيقي بصدق: تطبيقات المستخدم فقط، لا أمان هاتف شامل
+                Text(
+                    stringResource(
+                        R.string.audit_scope_line,
+                        auditIndex.scannedCount,
+                        auditIndex.completenessPercent
+                    ),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = PrivGuardColors.Muted
+                )
             }
         }
     }
