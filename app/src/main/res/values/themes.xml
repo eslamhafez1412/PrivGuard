@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ثيم أساسي داكن بلا شريط عنوان؛ واجهة Compose Material3 ترسم بقية المظهر.
+         ملحوظة: Theme.Material3.DayNight.NoActionBar يحتاج مكتبة Material Components
+         غير المضمّنة في الاعتماديات المبعوتة، فاستُبدل بثيم نظام مكافئ. -->
+    <style name="Theme.PrivGuard" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#081426</item>
+        <item name="android:statusBarColor">#081426</item>
+        <item name="android:navigationBarColor">#081426</item>
+    </style>
+</resources>
