@@ -195,11 +195,11 @@
   <h3><span class="no">5.</span> الصلاحيات التي يطلبها بريف جارد نفسه</h3>
   <p>ثلاث صلاحيات فقط، وكلها لسبب معلن:</p>
   <table>
-    <thead><tr><th>الصلاحية</th><th>لماذا؟</th></tr></thead>
+    <thead><tr><th>الصلاحية</th><th>سببها</th><th>اختيارية أم لازمة؟</th></tr></thead>
     <tbody>
-      <tr><td><code>QUERY_ALL_PACKAGES</code></td><td>قراءة قائمة التطبيقات المثبتة وصلاحياتها — هذا هو جوهر عمل المدقق.</td></tr>
-      <tr><td><code>PACKAGE_USAGE_STATS</code></td><td>معرفة آخر مرة فُتح فيها كل تطبيق لاكتشاف التطبيقات المهجورة. اختيارية: بدونها يعمل الفحص الأساسي.</td></tr>
-      <tr><td><code>POST_NOTIFICATIONS</code></td><td>إشعار فوري عند تثبيت تطبيق جديد بصلاحيات حساسة (أندرويد 13 فأحدث).</td></tr>
+      <tr><td><code>QUERY_ALL_PACKAGES</code></td><td>عرض التطبيقات التي ثبّتها بنفسك وفحص صلاحياتها الحساسة بعد موافقتك على إفصاح الخصوصية — هذا هو جوهر عمل المدقق.</td><td>لازمة للفحص الأساسي</td></tr>
+      <tr><td><code>PACKAGE_USAGE_STATS</code></td><td>معرفة آخر مرة فُتح فيها كل تطبيق لاكتشاف التطبيقات المهجورة. لا تعمل إلا إذا فعّلتها بنفسك من إعدادات النظام.</td><td>اختيارية — بدونها يعمل الفحص الأساسي</td></tr>
+      <tr><td><code>POST_NOTIFICATIONS</code></td><td>إرسال تنبيهات التطبيق الجديد والإشعار التجريبي الذي تطلبه بنفسك (أندرويد 13 فأحدث). قد يصل تنبيه التثبيت عبر المسار الاحتياطي عند فتح التطبيق إذا حُجب في الخلفية، فلا نعد بوصوله قبل فتح التطبيق.</td><td>اختيارية — رفضها يوقف الإشعارات ولا يوقف الفحص</td></tr>
     </tbody>
   </table>
 
@@ -326,11 +326,11 @@
   <h3><span class="no">5.</span> Permissions PrivGuard itself requests</h3>
   <p>Only three, each with a stated reason:</p>
   <table>
-    <thead><tr><th>Permission</th><th>Why?</th></tr></thead>
+    <thead><tr><th>Permission</th><th>Why it is needed</th><th>Optional or required?</th></tr></thead>
     <tbody>
-      <tr><td><code>QUERY_ALL_PACKAGES</code></td><td>Reading the installed-app list and their permissions — the core of the audit.</td></tr>
-      <tr><td><code>PACKAGE_USAGE_STATS</code></td><td>Knowing when each app was last opened, to detect abandoned apps. Optional: the basic audit works without it.</td></tr>
-      <tr><td><code>POST_NOTIFICATIONS</code></td><td>Instant alert when a new app with sensitive permissions is installed (Android 13+).</td></tr>
+      <tr><td><code>QUERY_ALL_PACKAGES</code></td><td>Listing the apps you installed yourself and auditing their sensitive permissions after you accept the privacy disclosure — the core of the audit.</td><td>Required for the basic audit</td></tr>
+      <tr><td><code>PACKAGE_USAGE_STATS</code></td><td>Knowing when each app was last opened, to detect abandoned apps. It works only if you enable it yourself in system settings.</td><td>Optional — the basic audit works without it</td></tr>
+      <tr><td><code>POST_NOTIFICATIONS</code></td><td>Sending new-app alerts and the test notification you request yourself (Android 13+). A new-install alert may arrive through the on-open fallback if it was blocked in the background, so we do not promise delivery before you open the app.</td><td>Optional — declining it stops notifications, not the audit</td></tr>
     </tbody>
   </table>
 
