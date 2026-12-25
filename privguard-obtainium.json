@@ -1,0 +1,11 @@
+{
+  "apps": [
+    {
+      "id": "com.eslam.privguard",
+      "url": "https://github.com/eslamhafez1412/PrivGuard",
+      "author": "Eslam Hafez",
+      "name": "PrivGuard"
+    }
+  ],
+  "settings": null
+}

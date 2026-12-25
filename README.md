@@ -105,9 +105,15 @@ Local-first Android privacy auditor — 100% offline, no servers, no tracking.
 - مش بيطلب كلمة سر أو توكن، ومش بديل عن حكمك: الدرجة إرشادية.
 - إلغاء صلاحية يوقف الوصول اللي جاي، ومش بيضمن حذف بيانات وصلت للتطبيق قبل الإلغاء.
 
+### التثبيت والتحديثات
+
+- **المصدر الرسمي الوحيد:** [GitHub Releases](https://github.com/eslamhafez1412/PrivGuard/releases) — نزّل أحدث APK من هناك (الأحدث حاليًا: [v1.4.4](https://github.com/eslamhafez1412/PrivGuard/releases/tag/v1.4.4)).
+- **تحديثات تلقائية بـ Obtainium:** استورد ملف [`privguard-obtainium.json`](privguard-obtainium.json) في تطبيق Obtainium، أو افتح [رابط الإضافة المباشر](obtainium://app/%7B%22id%22%3A%22com.eslam.privguard%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Feslamhafez1412%2FPrivGuard%22%2C%22author%22%3A%22Eslam%20Hafez%22%2C%22name%22%3A%22PrivGuard%22%7D) بعد تثبيت Obtainium، أو أضف يدويًا: Add App ثم الصق `https://github.com/eslamhafez1412/PrivGuard`.
+- **بصمة SHA-256 لإصدار v1.4.4** (`PrivGuard-v1.4.4-release.apk`): `61f90ef78debec679bf0e2e77bd147b1af1c0d05f3838eff898bd09fba4fb1d4`
+
 ### التحقق من SHA-256
 
-نزّل ملف الـAPK من صفحة الإصدار، واحسب بصمته بأمر `sha256sum PrivGuard-v1.4.0-release.apk` على لينكس/ماك أو `Get-FileHash` على ويندوز، وقارنها بالبصمة المنشورة في ملاحظات الإصدار؛ لازم يتطابقوا حرفيًا.
+نزّل ملف الـAPK من صفحة الإصدار، واحسب بصمته بأمر `sha256sum PrivGuard-v1.4.4-release.apk` على لينكس/ماك أو `Get-FileHash` على ويندوز، وقارنها بالبصمة المنشورة في ملاحظات الإصدار؛ لازم يتطابقوا حرفيًا.
 
 ### الكود المصدري والبناء
 
@@ -246,9 +252,15 @@ Each granted sensitive permission has a weight: SMS 35, microphone 25, camera 20
 - It never asks for a password or token, and its score does not replace your judgment.
 - Revoking a permission stops future access; it does not guarantee deletion of data an app already received.
 
+### Install and updates
+
+- **The only official source:** [GitHub Releases](https://github.com/eslamhafez1412/PrivGuard/releases) — download the latest APK there (currently [v1.4.4](https://github.com/eslamhafez1412/PrivGuard/releases/tag/v1.4.4)).
+- **Automatic updates with Obtainium:** import [`privguard-obtainium.json`](privguard-obtainium.json) into Obtainium, open the [direct add link](obtainium://app/%7B%22id%22%3A%22com.eslam.privguard%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Feslamhafez1412%2FPrivGuard%22%2C%22author%22%3A%22Eslam%20Hafez%22%2C%22name%22%3A%22PrivGuard%22%7D) after installing Obtainium, or add it manually: Add App, then paste `https://github.com/eslamhafez1412/PrivGuard`.
+- **SHA-256 for v1.4.4** (`PrivGuard-v1.4.4-release.apk`): `61f90ef78debec679bf0e2e77bd147b1af1c0d05f3838eff898bd09fba4fb1d4`
+
 ### Verify the SHA-256
 
-Download the APK from the release page, hash it with `sha256sum PrivGuard-v1.4.0-release.apk` on Linux/macOS or `Get-FileHash` on Windows, and compare it with the fingerprint in the release notes; they must match exactly.
+Download the APK from the release page, hash it with `sha256sum PrivGuard-v1.4.4-release.apk` on Linux/macOS or `Get-FileHash` on Windows, and compare it with the fingerprint in the release notes; they must match exactly.
 
 ### Source code and build
 
