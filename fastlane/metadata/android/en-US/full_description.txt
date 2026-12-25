@@ -1,0 +1,3 @@
+PrivGuard audits the permissions of user-installed Android apps entirely on your device. It explains sensitive granted permissions in plain language, scores risk, flags abandoned apps that still hold sensitive permissions, and alerts you about newly installed apps. No scan runs before your consent.
+
+PrivGuard has no INTERNET permission, no accounts, no ads, and no tracking. It cannot revoke another app's permissions for you; it takes you to Android settings so you can decide and revoke them yourself.
