@@ -1,0 +1,1 @@
+Fix F-Droid build compatibility and clean repository settings, with no audit-logic or permission changes.
