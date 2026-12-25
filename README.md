@@ -44,7 +44,7 @@ Local-first Android privacy auditor — 100% offline, no servers, no tracking.
 - **كاشف التطبيقات المهجورة**: باستخدام سجل الاستخدام (`UsageStatsManager`) لاكتشاف التطبيقات غير المفتوحة منذ 30 يومًا أو أكثر وما زالت تملك صلاحيات حساسة، مع رفع درجة خطورتها. التطبيق اللي لا سجل استخدام له حالته «غير معروف» صراحة، لا مهجور ولا نشط جزافًا. إن رفضت تفعيل سجل الاستخدام يعمل الفحص الأساسي عاديًا وتظهر بطاقة تنبيه أعلى الشاشة.
 - **كشف تناقض الفئة**: مقارنة فئة التطبيق (`ApplicationInfo.category`) بصلاحياته — مثل لعبة أو تطبيق وسائط يطلب قراءة الرسائل القصيرة أو جهات الاتصال.
 - **بوابة موافقة موحدة**: نافذة إفصاح في أول تشغيل تشرح ما يقرأه التطبيق ولماذا، ولا يعمل أي فحص قبل موافقتك — بما فيه فحص الخلفية عند تثبيت تطبيق جديد.
-- **مراقبة التطبيقات الجديدة**: فحص تلقائي لأي تطبيق يُثبَّت حديثًا، وإشعار يفصل الصلاحيات المطلوبة عن الممنوحة فعليًا (لا يدّعي منحًا لم يحدث)، وشارة «جديد» داخل التطبيق. ولو حُجب بث التثبيت في الخلفية (قيود بعض الواجهات مثل ColorOS)، مسار احتياطي عند فتح التطبيق يكتشف ما ثُبّت منذ آخر فحص ويعرضه كتنبيه جديد.
+- **مراقبة التطبيقات الجديدة**: فحص لأي تطبيق يُثبَّت حديثًا عند وصول بث التثبيت، وإشعار يفصل الصلاحيات المطلوبة عن الممنوحة فعليًا (لا يدّعي منحًا لم يحدث)، وشارة «جديد» داخل التطبيق. ولو حُجب بث التثبيت في الخلفية (قيود بعض الواجهات مثل ColorOS)، مسار احتياطي عند فتح التطبيق يكتشف ما ثُبّت منذ آخر فحص ويعرضه كتنبيه جديد؛ لذلك لا يوجد وعد بوصول الإشعار قبل فتح التطبيق.
 - **سجل محلي (Room)**: حفظ نتائج الفحوصات على الجهاز لاكتشاف التطبيقات الجديدة أو التي تغيّرت صلاحياتها بعد تحديث.
 - **تصدير تقرير**: إنشاء تقرير نصي نظيف بمؤشر الفحص ونطاقه ومشاركته عبر `FileProvider`.
 - **عربي / English**: مبدّل لغة داخل التطبيق نفسه يحفظ اختيارك، مع دعم كامل لاتجاه RTL في العربية.
@@ -58,7 +58,7 @@ Local-first Android privacy auditor — 100% offline, no servers, no tracking.
 |---|---|
 | `QUERY_ALL_PACKAGES` | قراءة قائمة التطبيقات المثبتة وصلاحياتها — هذا هو جوهر عمل المدقق. |
 | `PACKAGE_USAGE_STATS` | معرفة آخر مرة فُتح فيها كل تطبيق لاكتشاف التطبيقات المهجورة. اختيارية: بدونها يعمل الفحص الأساسي. |
-| `POST_NOTIFICATIONS` | إشعار فوري عند تثبيت تطبيق جديد بصلاحيات حساسة (أندرويد 13+). |
+| `POST_NOTIFICATIONS` | إشعار عند اكتشاف تطبيق جديد بصلاحيات حساسة (أندرويد 13+). قد يظهر عند فتح التطبيق إذا حُجب بث التثبيت في الخلفية، ولا يوجد وعد بوصوله قبل الفتح. |
 
 **لا توجد صلاحية `INTERNET`**، ولا جمع بيانات، ولا مشاركة مع أي طرف ثالث. كل المعالجة والحفظ على جهازك فقط.
 
@@ -107,13 +107,13 @@ Local-first Android privacy auditor — 100% offline, no servers, no tracking.
 
 ### التثبيت والتحديثات
 
-- **المصدر الرسمي الوحيد:** [GitHub Releases](https://github.com/eslamhafez1412/PrivGuard/releases) — نزّل أحدث APK من هناك (الأحدث حاليًا: [v1.4.4](https://github.com/eslamhafez1412/PrivGuard/releases/tag/v1.4.4)).
+- **المصدر الرسمي الوحيد:** [GitHub Releases](https://github.com/eslamhafez1412/PrivGuard/releases) — نزّل أحدث APK من هناك.
 - **تحديثات تلقائية بـ Obtainium:** استورد ملف [`privguard-obtainium.json`](privguard-obtainium.json) في تطبيق Obtainium، أو افتح [رابط الإضافة المباشر](obtainium://app/%7B%22id%22%3A%22com.eslam.privguard%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Feslamhafez1412%2FPrivGuard%22%2C%22author%22%3A%22Eslam%20Hafez%22%2C%22name%22%3A%22PrivGuard%22%7D) بعد تثبيت Obtainium، أو أضف يدويًا: Add App ثم الصق `https://github.com/eslamhafez1412/PrivGuard`.
-- **بصمة SHA-256 لإصدار v1.4.4** (`PrivGuard-v1.4.4-release.apk`): `61f90ef78debec679bf0e2e77bd147b1af1c0d05f3838eff898bd09fba4fb1d4`
+- **بصمة SHA-256:** منشورة في ملاحظات كل إصدار على صفحة GitHub Releases. مثال موثق لإصدار v1.4.4 (`PrivGuard-v1.4.4-release.apk`): `61f90ef78debec679bf0e2e77bd147b1af1c0d05f3838eff898bd09fba4fb1d4`
 
 ### التحقق من SHA-256
 
-نزّل ملف الـAPK من صفحة الإصدار، واحسب بصمته بأمر `sha256sum PrivGuard-v1.4.4-release.apk` على لينكس/ماك أو `Get-FileHash` على ويندوز، وقارنها بالبصمة المنشورة في ملاحظات الإصدار؛ لازم يتطابقوا حرفيًا.
+نزّل ملف الـAPK من صفحة الإصدار، واحسب بصمته بأمر `sha256sum PrivGuard-vX.Y.Z-release.apk` على لينكس/ماك أو `Get-FileHash` على ويندوز (استبدل X.Y.Z برقم الإصدار الذي نزّلته)، وقارنها بالبصمة المنشورة في ملاحظات الإصدار نفسه؛ لازم يتطابقوا حرفيًا.
 
 ### الكود المصدري والبناء
 
@@ -204,7 +204,7 @@ No accounts, no servers, no ads, no tracking SDKs. PrivGuard never asks for a pa
 - **Abandoned-app detector**: uses usage history (`UsageStatsManager`) to flag apps not opened for 30+ days that still hold sensitive permissions, boosting their risk score. An app with no usage record is explicitly "unknown", never guessed abandoned or active. If you decline usage access, the basic audit still works and a warning card appears at the top.
 - **Category-mismatch detection**: compares each app's category (`ApplicationInfo.category`) with its permissions — for example, a game or media app requesting SMS or contacts access.
 - **Unified consent gate**: a first-launch disclosure explains what the app reads and why; no scan runs before you agree — including the background new-install check.
-- **New-install monitor**: automatically audits newly installed apps and sends a notification that separates requested permissions from actually granted ones (never claiming a grant that has not happened), with a "NEW" badge in-app. If the background install broadcast is blocked (some OEM skins such as ColorOS), a fallback on app open detects what was installed since the last scan and surfaces it as a new alert.
+- **New-install monitor**: audits newly installed apps when the install broadcast is delivered and sends a notification that separates requested permissions from actually granted ones (never claiming a grant that has not happened), with a "NEW" badge in-app. If the background install broadcast is blocked (some OEM skins such as ColorOS), a fallback on app open detects what was installed since the last scan and surfaces it as a new alert; there is no promise that the notification arrives before the app is opened.
 - **Local history (Room)**: stores audit snapshots on-device to detect new apps or permission changes after updates.
 - **Report export**: generates a clean text security report and shares it through `FileProvider`.
 - **Arabic / English**: an in-app language switcher that remembers your choice, with full RTL support for Arabic.
@@ -218,7 +218,7 @@ Only three, each with a stated reason:
 |---|---|
 | `QUERY_ALL_PACKAGES` | Reading the installed-app list and their permissions — the core of the audit. |
 | `PACKAGE_USAGE_STATS` | Knowing when each app was last opened, to detect abandoned apps. Optional: the basic audit works without it. |
-| `POST_NOTIFICATIONS` | Instant alert when a new app with sensitive permissions is installed (Android 13+). |
+| `POST_NOTIFICATIONS` | Alert when a new app with sensitive permissions is detected (Android 13+). It may appear when PrivGuard is opened if the background install broadcast was blocked; delivery before opening is not promised. |
 
 **There is no `INTERNET` permission**, no data collection, and no sharing with third parties. All processing and storage stay on your device.
 
@@ -236,7 +236,7 @@ Only three, each with a stated reason:
 3. **Analysis** — permission weights produce a risk score; category mismatch and 30+ days of non-use raise it further.
 4. **Local storage & UI** — results are saved in Room and shown in a Jetpack Compose dashboard and risk list.
 5. **Action** — search, filter, export a report, or jump to system settings to revoke.
-6. **Background guard + fallback** — `NewAppInstallReceiver` audits new installations as they happen; if that broadcast is blocked, opening the app detects installs since the last scan. State lives in `AuditViewModel`, data in `AuditRepository`.
+6. **Background guard + fallback** — `NewAppInstallReceiver` audits new installations when the install broadcast is delivered; if that broadcast is blocked, opening the app detects installs since the last scan. State lives in `AuditViewModel`, data in `AuditRepository`.
 
 ![Architecture diagram](docs/architecture-diagram.png)
 
@@ -254,13 +254,13 @@ Each granted sensitive permission has a weight: SMS 35, microphone 25, camera 20
 
 ### Install and updates
 
-- **The only official source:** [GitHub Releases](https://github.com/eslamhafez1412/PrivGuard/releases) — download the latest APK there (currently [v1.4.4](https://github.com/eslamhafez1412/PrivGuard/releases/tag/v1.4.4)).
+- **The only official source:** [GitHub Releases](https://github.com/eslamhafez1412/PrivGuard/releases) — download the latest APK there.
 - **Automatic updates with Obtainium:** import [`privguard-obtainium.json`](privguard-obtainium.json) into Obtainium, open the [direct add link](obtainium://app/%7B%22id%22%3A%22com.eslam.privguard%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Feslamhafez1412%2FPrivGuard%22%2C%22author%22%3A%22Eslam%20Hafez%22%2C%22name%22%3A%22PrivGuard%22%7D) after installing Obtainium, or add it manually: Add App, then paste `https://github.com/eslamhafez1412/PrivGuard`.
-- **SHA-256 for v1.4.4** (`PrivGuard-v1.4.4-release.apk`): `61f90ef78debec679bf0e2e77bd147b1af1c0d05f3838eff898bd09fba4fb1d4`
+- **SHA-256:** published in the release notes for each release on GitHub Releases. Documented example for v1.4.4 (`PrivGuard-v1.4.4-release.apk`): `61f90ef78debec679bf0e2e77bd147b1af1c0d05f3838eff898bd09fba4fb1d4`
 
 ### Verify the SHA-256
 
-Download the APK from the release page, hash it with `sha256sum PrivGuard-v1.4.4-release.apk` on Linux/macOS or `Get-FileHash` on Windows, and compare it with the fingerprint in the release notes; they must match exactly.
+Download the APK from the release page, hash it with `sha256sum PrivGuard-vX.Y.Z-release.apk` on Linux/macOS or `Get-FileHash` on Windows (replace X.Y.Z with the version you downloaded), and compare it with the fingerprint in that same release's notes; they must match exactly.
 
 ### Source code and build
 
