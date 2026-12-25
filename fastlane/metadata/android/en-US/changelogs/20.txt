@@ -1,0 +1,1 @@
+F-Droid preparation: updated store metadata, corrected the new-app notification wording, and clarified release verification. No change to audit logic.
