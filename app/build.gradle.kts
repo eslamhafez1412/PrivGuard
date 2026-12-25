@@ -25,14 +25,18 @@ android {
     // معرّف الحزمة النهائي باسم المطوّر Eslam Hafez
     namespace = "com.eslam.privguard"
     compileSdk = 36
+    dependenciesInfo {
+        includeInApk = false
+        includeInBundle = false
+    }
 
     defaultConfig {
         applicationId = "com.eslam.privguard"
         // مصفوفة CI تبني بقيم minSdk مختلفة للتحقق من التوافق؛ الافتراضي 26
         minSdk = (project.findProperty("privguard.minSdk") as String?)?.toIntOrNull() ?: 26
         targetSdk = 36
-        versionCode = 21
-        versionName = "1.4.6"
+        versionCode = 22
+        versionName = "1.4.7"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
