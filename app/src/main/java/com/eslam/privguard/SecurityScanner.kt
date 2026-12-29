@@ -54,20 +54,41 @@ data class AppAuditResult(
 )
 
 
+private val SENSITIVE_PERMISSIONS = listOf(
+    Manifest.permission.CAMERA,
+    Manifest.permission.RECORD_AUDIO,
+    Manifest.permission.ACCESS_FINE_LOCATION,
+    Manifest.permission.READ_CONTACTS,
+    Manifest.permission.READ_SMS,
+    Manifest.permission.READ_CALL_LOG,
+    Manifest.permission.READ_EXTERNAL_STORAGE,
+    Manifest.permission.READ_MEDIA_IMAGES,
+    Manifest.permission.READ_MEDIA_VIDEO,
+    Manifest.permission.READ_MEDIA_AUDIO
+)
+
+/** ربط كود الصلاحية بمورد اسمها المترجم، مع بديل عام لغير المعروفة. */
+fun permissionLabelRes(code: String): Int = when (code) {
+    Manifest.permission.CAMERA -> R.string.perm_camera
+    Manifest.permission.RECORD_AUDIO -> R.string.perm_mic
+    Manifest.permission.ACCESS_FINE_LOCATION -> R.string.perm_location
+    Manifest.permission.READ_CONTACTS -> R.string.perm_contacts
+    Manifest.permission.READ_SMS -> R.string.perm_sms
+    Manifest.permission.READ_CALL_LOG -> R.string.perm_call_log
+    Manifest.permission.READ_EXTERNAL_STORAGE -> R.string.perm_storage
+    Manifest.permission.READ_MEDIA_IMAGES -> R.string.perm_media_images
+    Manifest.permission.READ_MEDIA_VIDEO -> R.string.perm_media_video
+    Manifest.permission.READ_MEDIA_AUDIO -> R.string.perm_media_audio
+    else -> R.string.perm_other
+}
+
 fun scanInstalledApps(context: Context): List<AppSecurityReport> {
     val pm = context.packageManager
     val packages = pm.getInstalledPackages(PackageManager.GET_PERMISSIONS)
     val reportList = mutableListOf<AppSecurityReport>()
 
     // قائمة الصلاحيات الحساسة للمراقبة
-    val sensitiveList = listOf(
-        Manifest.permission.CAMERA,
-        Manifest.permission.RECORD_AUDIO,
-        Manifest.permission.ACCESS_FINE_LOCATION,
-        Manifest.permission.READ_CONTACTS,
-        Manifest.permission.READ_SMS,
-        Manifest.permission.READ_EXTERNAL_STORAGE
-    )
+    val sensitiveList = SENSITIVE_PERMISSIONS
 
     for (pkg in packages) {
         val appInfo = pkg.applicationInfo ?: continue
@@ -102,9 +123,14 @@ fun calculateRiskScore(permissions: List<String>): Int {
         score += when (perm) {
             Manifest.permission.READ_SMS -> 35
             Manifest.permission.RECORD_AUDIO -> 25
+            Manifest.permission.READ_CALL_LOG -> 25
             Manifest.permission.CAMERA -> 20
             Manifest.permission.ACCESS_FINE_LOCATION -> 20
             Manifest.permission.READ_CONTACTS -> 15
+            Manifest.permission.READ_EXTERNAL_STORAGE,
+            Manifest.permission.READ_MEDIA_IMAGES,
+            Manifest.permission.READ_MEDIA_VIDEO,
+            Manifest.permission.READ_MEDIA_AUDIO -> 10
             else -> 10
         }
     }
@@ -254,14 +280,7 @@ class SecurityScanner(private val context: Context) {
         val appInfo = pkg.applicationInfo ?: return null
         if ((appInfo.flags and ApplicationInfo.FLAG_SYSTEM) != 0) return null
 
-        val sensitiveList = listOf(
-            Manifest.permission.CAMERA,
-            Manifest.permission.RECORD_AUDIO,
-            Manifest.permission.ACCESS_FINE_LOCATION,
-            Manifest.permission.READ_CONTACTS,
-            Manifest.permission.READ_SMS,
-            Manifest.permission.READ_EXTERNAL_STORAGE
-        )
+        val sensitiveList = SENSITIVE_PERMISSIONS
         // فصل المطلوبة عن الممنوحة: التطبيق الجديد غالبًا لم يُمنح بعد،
         // والتنبيه يجب أن يقول ذلك صراحة لا أن يدّعي المنح
         val (requestedSensitive, grantedSensitive) = splitRequestedAndGranted(
@@ -286,7 +305,7 @@ class SecurityScanner(private val context: Context) {
             mismatchKind = mismatch,
             requestedPermissionCodes = requestedSensitive,
             grantedPermissionCodes = grantedSensitive,
-            usageState = UsageState.ACTIVE,
+            usageState = UsageState.UNKNOWN,
             firstInstallTime = pkg.firstInstallTime
         )
     }

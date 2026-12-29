@@ -44,7 +44,7 @@ Local-first Android privacy auditor — 100% offline, no servers, no tracking.
 - **كاشف التطبيقات المهجورة**: باستخدام سجل الاستخدام (`UsageStatsManager`) لاكتشاف التطبيقات غير المفتوحة منذ 30 يومًا أو أكثر وما زالت تملك صلاحيات حساسة، مع رفع درجة خطورتها. التطبيق اللي لا سجل استخدام له حالته «غير معروف» صراحة، لا مهجور ولا نشط جزافًا. إن رفضت تفعيل سجل الاستخدام يعمل الفحص الأساسي عاديًا وتظهر بطاقة تنبيه أعلى الشاشة.
 - **كشف تناقض الفئة**: مقارنة فئة التطبيق (`ApplicationInfo.category`) بصلاحياته — مثل لعبة أو تطبيق وسائط يطلب قراءة الرسائل القصيرة أو جهات الاتصال.
 - **بوابة موافقة موحدة**: نافذة إفصاح في أول تشغيل تشرح ما يقرأه التطبيق ولماذا، ولا يعمل أي فحص قبل موافقتك — بما فيه فحص الخلفية عند تثبيت تطبيق جديد.
-- **مراقبة التطبيقات الجديدة**: فحص لأي تطبيق يُثبَّت حديثًا عند وصول بث التثبيت، وإشعار يفصل الصلاحيات المطلوبة عن الممنوحة فعليًا (لا يدّعي منحًا لم يحدث)، وشارة «جديد» داخل التطبيق. ولو حُجب بث التثبيت في الخلفية (قيود بعض الواجهات مثل ColorOS)، مسار احتياطي عند فتح التطبيق يكتشف ما ثُبّت منذ آخر فحص ويعرضه كتنبيه جديد؛ لذلك لا يوجد وعد بوصول الإشعار قبل فتح التطبيق.
+- **مراقبة التطبيقات الجديدة**: فحص لأي تطبيق يُثبَّت حديثًا فعلاً (يُتحقق من حداثة التثبيت، ويُتجاهل أي بث مزوَّر لتطبيق قديم) عند وصول بث التثبيت، وإشعار يفصل الصلاحيات المطلوبة عن الممنوحة فعليًا (لا يدّعي منحًا لم يحدث)، وشارة «جديد» داخل التطبيق. ولو حُجب بث التثبيت في الخلفية (قيود بعض الواجهات مثل ColorOS)، مسار احتياطي عند فتح التطبيق يكتشف ما ثُبّت منذ آخر فحص ويعرضه كتنبيه جديد؛ لذلك لا يوجد وعد بوصول الإشعار قبل فتح التطبيق.
 - **سجل محلي (Room)**: حفظ نتائج الفحوصات على الجهاز لاكتشاف التطبيقات الجديدة أو التي تغيّرت صلاحياتها بعد تحديث.
 - **تصدير تقرير**: إنشاء تقرير نصي نظيف بمؤشر الفحص ونطاقه ومشاركته عبر `FileProvider`.
 - **عربي / English**: مبدّل لغة داخل التطبيق نفسه يحفظ اختيارك، مع دعم كامل لاتجاه RTL في العربية.
@@ -95,7 +95,7 @@ Local-first Android privacy auditor — 100% offline, no servers, no tracking.
 
 ### إزاي بنحسب درجة الخطورة؟
 
-كل صلاحية حساسة ممنوحة لها وزن: قراءة الرسائل 35، الميكروفون 25، الكاميرا 20، الموقع الدقيق 20، جهات الاتصال 15، والتخزين 10. مجموع الأوزان هو الدرجة بحد أقصى 100، ويُضاف 25 لو التطبيق مهجور من 30 يوم أو أكثر ولسه محتفظ بصلاحياته، و15 لو فئة التطبيق متناقضة مع صلاحياته (زي لعبة تطلب قراءة الرسائل). الدرجة تقدير إرشادي يساعدك ترتب المراجعة، مش حكم نهائي على نية أي تطبيق.
+كل صلاحية حساسة ممنوحة لها وزن: قراءة الرسائل 35، الميكروفون 25، سجل المكالمات 25، الكاميرا 20، الموقع الدقيق 20، جهات الاتصال 15، والتخزين والصور والفيديو والصوت 10 لكل منها. مجموع الأوزان هو الدرجة بحد أقصى 100، ويُضاف 25 لو التطبيق مهجور من 30 يوم أو أكثر ولسه محتفظ بصلاحياته، و15 لو فئة التطبيق متناقضة مع صلاحياته (زي لعبة تطلب قراءة الرسائل). الدرجة تقدير إرشادي يساعدك ترتب المراجعة، مش حكم نهائي على نية أي تطبيق.
 
 ### إيه اللي التطبيق مش بيعمله؟
 
@@ -204,7 +204,7 @@ No accounts, no servers, no ads, no tracking SDKs. PrivGuard never asks for a pa
 - **Abandoned-app detector**: uses usage history (`UsageStatsManager`) to flag apps not opened for 30+ days that still hold sensitive permissions, boosting their risk score. An app with no usage record is explicitly "unknown", never guessed abandoned or active. If you decline usage access, the basic audit still works and a warning card appears at the top.
 - **Category-mismatch detection**: compares each app's category (`ApplicationInfo.category`) with its permissions — for example, a game or media app requesting SMS or contacts access.
 - **Unified consent gate**: a first-launch disclosure explains what the app reads and why; no scan runs before you agree — including the background new-install check.
-- **New-install monitor**: audits newly installed apps when the install broadcast is delivered and sends a notification that separates requested permissions from actually granted ones (never claiming a grant that has not happened), with a "NEW" badge in-app. If the background install broadcast is blocked (some OEM skins such as ColorOS), a fallback on app open detects what was installed since the last scan and surfaces it as a new alert; there is no promise that the notification arrives before the app is opened.
+- **New-install monitor**: audits genuinely newly installed apps (install recency is verified, and a spoofed broadcast for an old app is ignored) when the install broadcast is delivered and sends a notification that separates requested permissions from actually granted ones (never claiming a grant that has not happened), with a "NEW" badge in-app. If the background install broadcast is blocked (some OEM skins such as ColorOS), a fallback on app open detects what was installed since the last scan and surfaces it as a new alert; there is no promise that the notification arrives before the app is opened.
 - **Local history (Room)**: stores audit snapshots on-device to detect new apps or permission changes after updates.
 - **Report export**: generates a clean text security report and shares it through `FileProvider`.
 - **Arabic / English**: an in-app language switcher that remembers your choice, with full RTL support for Arabic.
@@ -242,7 +242,7 @@ Only three, each with a stated reason:
 
 ### How is the risk score calculated?
 
-Each granted sensitive permission has a weight: SMS 35, microphone 25, camera 20, fine location 20, contacts 15, storage 10. The score is the sum, capped at 100, plus 25 if the app is abandoned for 30+ days while keeping its permissions, and plus 15 if the app category mismatches its permissions (e.g. a game asking to read SMS). The score is an advisory estimate to help you prioritise review, not a final verdict on any app's intent.
+Each granted sensitive permission has a weight: SMS 35, microphone 25, call log 25, camera 20, fine location 20, contacts 15, and storage/images/video/audio 10 each. The score is the sum, capped at 100, plus 25 if the app is abandoned for 30+ days while keeping its permissions, and plus 15 if the app category mismatches its permissions (e.g. a game asking to read SMS). The score is an advisory estimate to help you prioritise review, not a final verdict on any app's intent.
 
 ### What PrivGuard does not do
 

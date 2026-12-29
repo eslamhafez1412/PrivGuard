@@ -9,26 +9,32 @@ enum class UsageState { ACTIVE, ABANDONED, UNKNOWN }
  * تصنيف استخدام تطبيق واحد بصدق:
  * - بلا صلاحية سجل الاستخدام: UNKNOWN دائمًا، لا مهجور ولا نشط جزافًا.
  * - بسجل استخدام: آخر فتح معروف => الأيام منه.
- * - بلا سجل فتح لكن تاريخ تثبيت معروف => لم يُفتح منذ التثبيت.
- * - بلا أي تاريخ => UNKNOWN.
+ * - بلا سجل فتح حتى مع توفر الصلاحية (lastTimeUsed == 0) => UNKNOWN إلى 0 صراحةً؛
+ *   لا تخمين أبدًا من تاريخ التثبيت (firstInstallTime).
  */
 fun classifyUsage(
     lastTimeUsed: Long,
-    firstInstallTime: Long,
+    @Suppress("UNUSED_PARAMETER") firstInstallTime: Long,
     now: Long,
     usageAccessGranted: Boolean,
     abandonedThresholdDays: Long = 30L
 ): Pair<UsageState, Long> {
-    if (!usageAccessGranted) return UsageState.UNKNOWN to 0L
-    val reference = when {
-        lastTimeUsed > 0L -> lastTimeUsed
-        firstInstallTime > 0L -> firstInstallTime
-        else -> return UsageState.UNKNOWN to 0L
-    }
-    val days = TimeUnit.MILLISECONDS.toDays((now - reference).coerceAtLeast(0L))
+    if (!usageAccessGranted || lastTimeUsed <= 0L) return UsageState.UNKNOWN to 0L
+    val days = TimeUnit.MILLISECONDS.toDays((now - lastTimeUsed).coerceAtLeast(0L))
     val state = if (days >= abandonedThresholdDays) UsageState.ABANDONED else UsageState.ACTIVE
     return state to days
 }
+
+/**
+ * التحقق من حداثة وقت التثبيت عند استلام بث PACKAGE_ADDED:
+ * يجب أن يكون صالحًا، غير مستقبلي، وخلال 15 دقيقة من الوقت الحالي،
+ * لتجاهل النوايا المزوّرة المرسلة لتطبيقات قديمة.
+ */
+fun isFreshInstallTime(
+    firstInstallTime: Long,
+    now: Long,
+    maxAgeMs: Long = TimeUnit.MINUTES.toMillis(15)
+): Boolean = firstInstallTime > 0L && firstInstallTime <= now && (now - firstInstallTime) <= maxAgeMs
 
 /**
  * فصل الصلاحيات الحساسة المطلوبة عن الممنوحة فعليًا.

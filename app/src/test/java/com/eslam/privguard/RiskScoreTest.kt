@@ -6,7 +6,7 @@ import org.junit.Test
 
 /**
  * اختبارات وحدة لمعادلة درجة الخطورة.
- * الأوزان: SMS 35، ميكروفون 25، كاميرا 20، موقع دقيق 20، جهات اتصال 15، غيرها 10.
+ * الأوزان: SMS 35، ميكروفون 25، سجل المكالمات 25، كاميرا 20، موقع دقيق 20، جهات اتصال 15، تخزين/وسائط/غيرها 10.
  */
 class RiskScoreTest {
 
@@ -49,6 +49,21 @@ class RiskScoreTest {
     @Test
     fun `unknown permission falls back to 10`() {
         assertEquals(10, calculateRiskScore(listOf("android.permission.SOME_FUTURE_PERMISSION")))
+    }
+
+    @Test
+    fun `call log and media permissions use expected weights`() {
+        assertEquals(25, calculateRiskScore(listOf(Manifest.permission.READ_CALL_LOG)))
+        assertEquals(
+            30,
+            calculateRiskScore(
+                listOf(
+                    Manifest.permission.READ_MEDIA_IMAGES,
+                    Manifest.permission.READ_MEDIA_VIDEO,
+                    Manifest.permission.READ_MEDIA_AUDIO
+                )
+            )
+        )
     }
 
     @Test

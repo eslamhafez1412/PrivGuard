@@ -61,16 +61,7 @@ object InstallNotifier {
 
         val separator = if (AppLanguage.current(baseContext) == "ar") "، " else ", "
         fun labels(codes: List<String>): String = codes.joinToString(separator) { code ->
-            context.getString(
-                when (code) {
-                    Manifest.permission.CAMERA -> R.string.perm_camera
-                    Manifest.permission.RECORD_AUDIO -> R.string.perm_mic
-                    Manifest.permission.ACCESS_FINE_LOCATION -> R.string.perm_location
-                    Manifest.permission.READ_CONTACTS -> R.string.perm_contacts
-                    Manifest.permission.READ_SMS -> R.string.perm_sms
-                    else -> R.string.perm_storage
-                }
-            )
+            context.getString(permissionLabelRes(code))
         }
         // فصل صريح: المطلوبة في المانيفست عن الممنوحة فعليًا بعد
         val requestedLabels = labels(result.requestedPermissionCodes)

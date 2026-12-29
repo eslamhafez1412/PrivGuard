@@ -34,16 +34,17 @@ class AuditLogicTest {
     }
 
     @Test
-    fun `never opened since install 40 days ago is abandoned`() {
+    fun `usage access granted with zero lastTimeUsed returns unknown instead of guessing from install time`() {
         val (state, days) = classifyUsage(0L, now - 40 * day, now, true)
-        assertEquals(UsageState.ABANDONED, state)
-        assertEquals(40L, days)
+        assertEquals(UsageState.UNKNOWN, state)
+        assertEquals(0L, days)
     }
 
     @Test
     fun `no usage record and no install time is unknown`() {
-        val (state, _) = classifyUsage(0L, 0L, now, true)
+        val (state, days) = classifyUsage(0L, 0L, now, true)
         assertEquals(UsageState.UNKNOWN, state)
+        assertEquals(0L, days)
     }
 
     @Test
@@ -143,5 +144,15 @@ class AuditLogicTest {
     @Test
     fun `app installed before baseline does not alert`() {
         assertFalse(shouldAlertNewInstall(now - 5 * day, now - 2 * day, requestedSensitiveCount = 2))
+    }
+
+    @Test
+    fun `fresh install time accepts installs within 15 minutes and rejects old or future timestamps`() {
+        val min = 60_000L
+        assertTrue(isFreshInstallTime(now - 2 * min, now))
+        assertTrue(isFreshInstallTime(now - 15 * min, now))
+        assertFalse(isFreshInstallTime(now - 16 * min, now))
+        assertFalse(isFreshInstallTime(now + 1_000L, now))
+        assertFalse(isFreshInstallTime(0L, now))
     }
 }

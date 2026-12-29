@@ -1,6 +1,5 @@
 package com.eslam.privguard
 
-import android.Manifest
 import android.content.Context
 import android.content.Intent
 import androidx.core.content.FileProvider
@@ -13,16 +12,7 @@ import java.util.Locale
 object ReportExporter {
 
     private fun permissionLabel(context: Context, code: String): String =
-        context.getString(
-            when (code) {
-                Manifest.permission.CAMERA -> R.string.perm_camera
-                Manifest.permission.RECORD_AUDIO -> R.string.perm_mic
-                Manifest.permission.ACCESS_FINE_LOCATION -> R.string.perm_location
-                Manifest.permission.READ_CONTACTS -> R.string.perm_contacts
-                Manifest.permission.READ_SMS -> R.string.perm_sms
-                else -> R.string.perm_storage
-            }
-        )
+        context.getString(permissionLabelRes(code))
 
     fun buildReportText(context: Context, results: List<AppAuditResult>): String {
         val ctx = AppLanguage.wrap(context)

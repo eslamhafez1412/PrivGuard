@@ -43,6 +43,7 @@ import androidx.compose.ui.unit.dp
 import com.eslam.privguard.AppAuditResult
 import com.eslam.privguard.UsageState
 import com.eslam.privguard.R
+import com.eslam.privguard.permissionLabelRes
 
 private fun riskColor(score: Int): Color = when {
     score >= 70 -> PrivGuardColors.Danger
@@ -61,17 +62,7 @@ private fun riskLabel(score: Int): String = stringResource(
 
 /** اسم الصلاحية مترجم حسب لغة التطبيق. */
 @Composable
-fun permissionLabel(code: String): String = stringResource(
-    when (code) {
-        Manifest.permission.CAMERA -> R.string.perm_camera
-        Manifest.permission.RECORD_AUDIO -> R.string.perm_mic
-        Manifest.permission.ACCESS_FINE_LOCATION -> R.string.perm_location
-        Manifest.permission.READ_CONTACTS -> R.string.perm_contacts
-        Manifest.permission.READ_SMS -> R.string.perm_sms
-        Manifest.permission.READ_EXTERNAL_STORAGE -> R.string.perm_storage
-        else -> R.string.perm_storage
-    }
-)
+fun permissionLabel(code: String): String = stringResource(permissionLabelRes(code))
 
 @Composable
 private fun permissionExplanation(code: String): String? {
@@ -81,7 +72,11 @@ private fun permissionExplanation(code: String): String? {
         Manifest.permission.ACCESS_FINE_LOCATION -> R.string.perm_expl_location
         Manifest.permission.READ_CONTACTS -> R.string.perm_expl_contacts
         Manifest.permission.READ_SMS -> R.string.perm_expl_sms
+        Manifest.permission.READ_CALL_LOG -> R.string.perm_expl_call_log
         Manifest.permission.READ_EXTERNAL_STORAGE -> R.string.perm_expl_storage
+        Manifest.permission.READ_MEDIA_IMAGES -> R.string.perm_expl_media_images
+        Manifest.permission.READ_MEDIA_VIDEO -> R.string.perm_expl_media_video
+        Manifest.permission.READ_MEDIA_AUDIO -> R.string.perm_expl_media_audio
         else -> return null
     }
     return stringResource(res)

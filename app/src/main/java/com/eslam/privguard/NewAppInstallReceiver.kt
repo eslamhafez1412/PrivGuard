@@ -3,6 +3,7 @@ package com.eslam.privguard
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.util.Log
 import com.eslam.privguard.data.AppDatabase
 import com.eslam.privguard.data.AuditedAppEntity
@@ -25,29 +26,33 @@ import kotlinx.coroutines.launch
 class NewAppInstallReceiver : BroadcastReceiver() {
 
     override fun onReceive(context: Context, intent: Intent) {
+        // بوابة الموافقة الموحدة أولاً: لا استخراج لاسم الحزمة ولا تسجيل ولا فحص قبل موافقة المستخدم
+        if (!ConsentGate.isAccepted(context)) return
         if (intent.action != Intent.ACTION_PACKAGE_ADDED) return
-        val packageName = intent.data?.schemeSpecificPart ?: run {
-            AlertDiagnostics.record(context, "receiver skip: no package in intent"); return
-        }
-        AlertDiagnostics.record(context, "receiver received: $packageName")
         // تجاهل تحديثات التطبيقات الموجودة أصلاً
-        if (intent.getBooleanExtra(Intent.EXTRA_REPLACING, false)) {
-            AlertDiagnostics.record(context, "receiver skip replacing/update: $packageName"); return
-        }
+        if (intent.getBooleanExtra(Intent.EXTRA_REPLACING, false)) return
+        val packageName = intent.data?.schemeSpecificPart?.takeIf { it.isNotBlank() } ?: return
         if (packageName == context.packageName) return
-        // بوابة الموافقة الموحدة: لا فحص خلفية ولا حفظ ولا تنبيه قبل موافقة المستخدم
-        if (!ConsentGate.isAccepted(context)) {
-            AlertDiagnostics.record(context, "receiver skip consent not accepted: $packageName"); return
-        }
 
         val pendingResult = goAsync()
         CoroutineScope(Dispatchers.IO).launch {
             try {
+                // التحقق من وجود الحزمة فعليًا وحداثة تثبيتها قبل أي تسجيل أو فحص أو تنبيه
+                val pkg = try {
+                    context.packageManager.getPackageInfo(packageName, 0)
+                } catch (_: PackageManager.NameNotFoundException) {
+                    null
+                } ?: return@launch
+
+                if (!isFreshInstallTime(pkg.firstInstallTime, System.currentTimeMillis())) {
+                    return@launch
+                }
+
+                AlertDiagnostics.record(context, "receiver received: $packageName")
                 val result = SecurityScanner(context).auditSinglePackage(packageName)
                 if (result == null) {
                     AlertDiagnostics.record(context, "receiver skip audit null (system/no sensitive requested): $packageName")
-                }
-                if (result != null) {
+                } else {
                     AppDatabase.getDatabase(context).auditDao().insertOrUpdate(
                         AuditedAppEntity(
                             packageName = result.packageName,

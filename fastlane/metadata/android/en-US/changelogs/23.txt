@@ -1,0 +1,1 @@
+Fix unknown usage reporting, add Android 13+ media and call-log permission auditing, and harden new-install receiver validation.
