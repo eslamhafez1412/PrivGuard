@@ -11,7 +11,7 @@
     <!-- صلاحية الإشعارات لأندرويد 13 فأعلى -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
-    <!-- لا توجد صلاحية INTERNET: الفحص محلي 100% ولا تغادر أي بيانات الجهاز -->
+    <!-- لا توجد صلاحية INTERNET: الفحص محلي 100% ولا تغادر أي بيانات الجهاز. لينك التحديثات يفتح المتصفح الخارجي. -->
 
     <application
         android:allowBackup="false"

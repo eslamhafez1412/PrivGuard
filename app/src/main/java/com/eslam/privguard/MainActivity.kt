@@ -4,6 +4,8 @@ import android.Manifest
 import android.content.Context
 import android.content.pm.PackageManager
 import android.os.Build
+import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -183,6 +185,7 @@ fun FullDashboardScreen(viewModel: AuditViewModel) {
         }
     }
 
+
     Scaffold(
         containerColor = PrivGuardColors.Bg,
         topBar = {
@@ -269,6 +272,32 @@ fun FullDashboardScreen(viewModel: AuditViewModel) {
                 verticalArrangement = Arrangement.spacedBy(12.dp),
                 contentPadding = PaddingValues(bottom = 24.dp)
             ) {
+                item {
+                    Card(
+                        colors = CardDefaults.cardColors(containerColor = PrivGuardColors.Surface),
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Column(modifier = Modifier.padding(16.dp)) {
+                            Text(stringResource(R.string.update_title), fontWeight = FontWeight.Bold, color = PrivGuardColors.Cyan)
+                            Text(stringResource(R.string.update_hint), style = MaterialTheme.typography.bodySmall, color = PrivGuardColors.Muted)
+                            Spacer(modifier = Modifier.height(8.dp))
+                            Button(
+                                onClick = {
+                                    runCatching {
+                                        context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/eslamhafez1412/PrivGuard/releases/latest")))
+                                    }
+                                },
+                                colors = ButtonDefaults.buttonColors(
+                                    containerColor = PrivGuardColors.Cyan,
+                                    contentColor = PrivGuardColors.OnCyan
+                                )
+                            ) {
+                                Text(stringResource(R.string.update_open_btn), fontWeight = FontWeight.Bold)
+                            }
+                        }
+                    }
+                }
+
                 // 1. مؤشر الأمان الدائري والإحصائيات
                 item {
                     SecuritySummaryHeader(

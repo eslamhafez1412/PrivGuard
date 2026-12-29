@@ -10,8 +10,8 @@
 [![Platform](https://img.shields.io/badge/platform-Android%208.0%2B-green.svg)](https://github.com/eslamhafez1412/PrivGuard/releases/tag/v1.4.0)
 [![Kotlin](https://img.shields.io/badge/Kotlin-2.0-purple.svg)](https://kotlinlang.org)
 [![Release](https://img.shields.io/github/v/release/eslamhafez1412/PrivGuard)](https://github.com/eslamhafez1412/PrivGuard/releases/tag/v1.4.0)
-Local-first Android privacy auditor — 100% offline, no servers, no tracking.
-مدقق خصوصية لأندرويد يعمل محليًا بالكامل — دون إنترنت، دون خوادم، دون تتبع.
+Local-first Android privacy auditor — on-device scanning, no servers, no tracking. No internet permission; an in-app Updates link opens your browser.
+مدقق خصوصية لأندرويد يعمل محليًا — دون خوادم ودون تتبع. بلا صلاحية إنترنت؛ لينك التحديثات جوه التطبيق يفتح متصفحك.
 
 [العربية](#-النسخة-العربية) · [English](#-english-version)
 
@@ -24,7 +24,7 @@ Local-first Android privacy auditor — 100% offline, no servers, no tracking.
 | Developer / المطوّر | **Eslam Hafez** |
 | Package / معرّف الحزمة | `com.eslam.privguard` |
 | Platform / المنصة | Android 8.0+ (API 26+) |
-| Internet / الإنترنت | None — no `INTERNET` permission / لا توجد صلاحية إنترنت أصلًا |
+| Internet / الإنترنت | None — no `INTERNET` permission; Updates link opens your browser / لا توجد صلاحية إنترنت؛ لينك التحديثات يفتح متصفحك |
 | License / الترخيص | [GNU GPL v3 (GPL-3.0)](LICENSE) |
 
 ---
@@ -35,7 +35,7 @@ Local-first Android privacy auditor — 100% offline, no servers, no tracking.
 
 بريف جارد تطبيق أندرويد مفتوح المصدر يفحص التطبيقات المثبتة على هاتفك **محليًا بالكامل**، ويترجم صلاحياتها الحساسة إلى لغة بسيطة، ويحسب درجة خطورة لكل تطبيق، وينبّهك بالتطبيقات المهجورة التي ما زالت تحتفظ بصلاحيات خطيرة في الخلفية — ثم ينقلك بلمسة واحدة إلى إعدادات النظام لتلغي الصلاحية بنفسك.
 
-لا حسابات، لا خوادم، لا إعلانات، لا أدوات تتبع. التطبيق لا يطلب كلمة سر ولا توكن أبدًا، ولا توجد فيه صلاحية إنترنت من الأساس، فلا تغادر أي بيانات جهازك.
+لا حسابات، لا خوادم، لا إعلانات، لا أدوات تتبع. التطبيق لا يطلب كلمة سر ولا توكن أبدًا، لا توجد فيه صلاحية إنترنت من الأساس، ولينك التحديثات يفتح متصفحك، ولا تغادر أي بيانات جهازك.
 
 ### المميزات
 
@@ -60,7 +60,7 @@ Local-first Android privacy auditor — 100% offline, no servers, no tracking.
 | `PACKAGE_USAGE_STATS` | معرفة آخر مرة فُتح فيها كل تطبيق لاكتشاف التطبيقات المهجورة. اختيارية: بدونها يعمل الفحص الأساسي. |
 | `POST_NOTIFICATIONS` | إشعار عند اكتشاف تطبيق جديد بصلاحيات حساسة (أندرويد 13+). قد يظهر عند فتح التطبيق إذا حُجب بث التثبيت في الخلفية، ولا يوجد وعد بوصوله قبل الفتح. |
 
-**لا توجد صلاحية `INTERNET`**، ولا جمع بيانات، ولا مشاركة مع أي طرف ثالث. كل المعالجة والحفظ على جهازك فقط.
+**لا توجد صلاحية `INTERNET`** — لينك «التحديثات» جوه التطبيق يفتح صفحة أحدث إصدار في متصفحك، ولا جمع بيانات، ولا مشاركة مع أي طرف ثالث. كل المعالجة والحفظ على جهازك فقط.
 
 ### حدود صادقة
 
@@ -101,7 +101,7 @@ Local-first Android privacy auditor — 100% offline, no servers, no tracking.
 
 - مش بيلغي صلاحيات أي تطبيق بنفسه؛ أندرويد يمنع ده، فبينقلك لصفحة إعدادات التطبيق وتلغي بنفسك.
 - مش بيسرد التطبيقات المرتبطة بحسابك على Google أو Facebook ولا بيلغي وصولها؛ لا توجد واجهة رسمية لكده، والإلغاء من صفحاتهم الرسمية بنفسك.
-- مش بيجمع بيانات ولا يبعتها لأي خادم؛ مفيش صلاحية إنترنت أصلًا.
+- مش بيجمع بيانات ولا يبعتها لأي خادم؛ مفيش صلاحية إنترنت أصلًا؛ لينك التحديثات يفتح متصفحك.
 - مش بيطلب كلمة سر أو توكن، ومش بديل عن حكمك: الدرجة إرشادية.
 - إلغاء صلاحية يوقف الوصول اللي جاي، ومش بيضمن حذف بيانات وصلت للتطبيق قبل الإلغاء.
 
@@ -195,7 +195,7 @@ docs/
 
 PrivGuard is an open-source Android app that audits the apps installed on your phone **entirely on-device**. It translates their sensitive permissions into plain language, scores each app's risk, flags abandoned apps that still hold dangerous background permissions, and takes you in one tap to system settings so you can revoke access yourself.
 
-No accounts, no servers, no ads, no tracking SDKs. PrivGuard never asks for a password or token, and it has no internet permission at all — no data ever leaves your device.
+No accounts, no servers, no ads, no tracking SDKs. PrivGuard never asks for a password or token, and it has no internet permission at all; the in-app Updates link opens your browser — no data ever leaves your device.
 
 ### Features
 
@@ -220,7 +220,7 @@ Only three, each with a stated reason:
 | `PACKAGE_USAGE_STATS` | Knowing when each app was last opened, to detect abandoned apps. Optional: the basic audit works without it. |
 | `POST_NOTIFICATIONS` | Alert when a new app with sensitive permissions is detected (Android 13+). It may appear when PrivGuard is opened if the background install broadcast was blocked; delivery before opening is not promised. |
 
-**There is no `INTERNET` permission**, no data collection, and no sharing with third parties. All processing and storage stay on your device.
+**There is no `INTERNET` permission** — the in-app Updates link opens the latest release page in your browser, with no data collection, and no sharing with third parties. All processing and storage stay on your device.
 
 ### Honest limits
 
@@ -248,7 +248,7 @@ Each granted sensitive permission has a weight: SMS 35, microphone 25, call log 
 
 - It does not revoke other apps' permissions itself; Android forbids that, so it takes you to the app's system settings to revoke manually.
 - It does not list or revoke apps connected to your Google or Facebook account; no official API allows that — revoke from their official pages yourself.
-- It collects and sends no data anywhere; there is no internet permission at all.
+- It collects and sends no data anywhere; there is no internet permission at all; the Updates link opens your browser.
 - It never asks for a password or token, and its score does not replace your judgment.
 - Revoking a permission stops future access; it does not guarantee deletion of data an app already received.
 

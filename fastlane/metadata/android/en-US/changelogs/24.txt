@@ -1,0 +1,1 @@
+New in-app Updates link opens the latest release page on GitHub in your browser. No new permissions: the app still has no internet permission and scanning stays on-device.

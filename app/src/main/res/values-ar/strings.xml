@@ -34,7 +34,7 @@
     <string name="footer_line">بريف جارد • المطوّر: Eslam Hafez • الإصدار %1$s</string>
     <string name="disclosure_title">إفصاح الخصوصية وحماية البيانات</string>
     <string name="disclosure_body1">لتحليل أمان جهازك، يقوم التطبيق بقراءة قائمة التطبيقات المثبتة وسجل استخدامها.</string>
-    <string name="disclosure_body2" formatted="false">• المعالجة محلية 100%: تتم جميع عمليات الفحص داخل هاتفك ولا يتم إرسال أي بيانات أو قوائم تطبيقات إلى أي خادم خارجي.</string>
+    <string name="disclosure_body2" formatted="false">• المعالجة محلية 100%: تتم جميع عمليات الفحص داخل هاتفك ولا يتم إرسال أي بيانات أو قوائم تطبيقات لأي مكان. التطبيق بلا صلاحية إنترنت، ولينك التحديثات يفتح متصفحك.</string>
     <string name="disclosure_body3">• الغرض الوحيد: اكتشاف الصلاحيات الحساسة والتطبيقات المهجورة لمساعدتك على إلغائها.</string>
     <string name="disclosure_accept">أوافق، ابدأ الفحص</string>
     <string name="disclosure_decline">رفض</string>
@@ -87,4 +87,7 @@
     <string name="alert_new_apps">تطبيقات جديدة منذ آخر فحص: %1$s</string>
     <string name="alert_none_yet">لا حدث تنبيه مسجل بعد.</string>
     <string name="alert_test_btn">ابعت إشعار تجريبي</string>
+    <string name="update_title">التحديثات</string>
+    <string name="update_hint">اضغط لفتح صفحة أحدث إصدار على GitHub في متصفحك. التطبيق نفسه بلا صلاحية إنترنت ولا يتصل أبدًا.</string>
+    <string name="update_open_btn">افتح صفحة الريليز</string>
 </resources>

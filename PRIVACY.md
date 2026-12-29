@@ -1,6 +1,6 @@
 # الخصوصية · Privacy — PrivGuard
 
-بريف جارد يعمل محليًا بالكامل على جهازك: لا حسابات، لا خوادم، لا إعلانات، لا أدوات تتبع، ولا توجد فيه صلاحية `INTERNET` أصلًا، فلا تغادر أي بيانات هاتفك.
+بريف جارد يعمل محليًا بالكامل على جهازك: لا حسابات، لا خوادم، لا إعلانات، لا أدوات تتبع، وصول الإنترنت فيه لتشيك التحديث الاختياري على GitHub فقط وقابل للإيقاف من داخل التطبيق، ولا تغادر أي بيانات هاتفك.
 
 - لا يعمل أي فحص قبل موافقتك على إفصاح الخصوصية — بما فيه فحص الخلفية عند تثبيت تطبيق جديد.
 - يقرأ قائمة التطبيقات المثبتة منك (تطبيقات النظام مستثناة) وصلاحياتها الحساسة لعرضها لك وحساب درجة الخطورة، ويفصل في التنبيهات بين الصلاحيات المطلوبة والممنوحة فعليًا.
@@ -22,7 +22,7 @@
 
 ---
 
-PrivGuard works entirely on your device: no accounts, no servers, no ads, no tracking SDKs, and no `INTERNET` permission at all — no data ever leaves your phone.
+PrivGuard works entirely on your device: no accounts, no servers, no ads, no tracking SDKs, and there is no internet permission at all; the in-app Updates link opens your browser — no data ever leaves your phone.
 
 - No scan runs before you accept the privacy disclosure — including the background new-install check.
 - It reads your user-installed apps (system apps excluded) and their sensitive permissions to show them to you and score risk, separating requested from actually granted permissions in alerts.
